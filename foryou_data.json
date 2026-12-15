@@ -1,0 +1,28 @@
+{
+  "version": "2026-12-15-csv-v2",
+  "updatedAt": "2026-12-15T00:00:00.000Z",
+  "prefs": {
+    "sweet": "Dark chocolate",
+    "drink": "Warm milk with jaggery",
+    "food": "Khichdi",
+    "activity": "Low lights, soft music, being held"
+  },
+  "arrivals": [
+    { "startDate": "2025-09-01", "startTime": "18:47", "endDate": "2025-09-06", "endTime": "18:47" },
+    { "startDate": "2025-09-30", "startTime": "18:06", "endDate": "2025-10-05", "endTime": "18:06" },
+    { "startDate": "2025-10-28", "startTime": "22:00", "endDate": "2025-11-02", "endTime": "22:00" },
+    { "startDate": "2025-11-25", "startTime": "21:00", "endDate": "2025-11-30", "endTime": "21:00" },
+    { "startDate": "2025-12-22", "startTime": "10:00", "endDate": "2025-12-27", "endTime": "10:00" },
+    { "startDate": "2026-01-18", "startTime": "08:00", "endDate": "2026-01-23", "endTime": "08:00" },
+    { "startDate": "2026-02-20", "startTime": "17:54", "endDate": "2026-02-25", "endTime": "17:54" },
+    { "startDate": "2026-03-24", "startTime": "12:36", "endDate": "2026-03-29", "endTime": "13:15" },
+    { "startDate": "2026-04-20", "startTime": "14:42", "endDate": "2026-04-25", "endTime": "14:42" },
+    { "startDate": "2026-05-21", "startTime": "15:04", "endDate": "2026-05-26", "endTime": "22:31" },
+    { "startDate": "2026-06-18", "startTime": "09:02", "endDate": "2026-06-22", "endTime": "09:02" },
+    { "startDate": "2026-07-13", "startTime": "22:10", "endDate": "2026-07-18", "endTime": "22:10" },
+    { "startDate": "2026-08-14", "startTime": "07:14", "endDate": "2026-08-19", "endTime": "07:14" },
+    { "startDate": "2026-09-16", "startTime": "09:12", "endDate": "2026-09-20", "endTime": "09:04" },
+    { "startDate": "2026-10-21", "startTime": "15:45", "endDate": "2026-10-25", "endTime": "14:51" },
+    { "startDate": "2026-11-17", "startTime": "09:56", "endDate": "2026-11-21", "endTime": "17:43" }
+  ]
+}
