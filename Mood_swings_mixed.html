@@ -1,0 +1,4271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>for you.</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inconsolata:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-gradient: linear-gradient(135deg, #F5F1E8 0%, #EAE3D5 50%, #F0EBE3 100%);
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-shadow: 0 8px 32px rgba(27, 38, 59, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      --text: #1B263B;
+      --text2: #5C4033;
+      --muted: #8A7F75;
+      --dim: #6B5B4F;
+
+      --accent: #722F37;
+      --accent-hover: #8B3A44;
+      --accent-soft: rgba(114, 47, 55, 0.08);
+
+      --rose: #8B3A3A;
+      --rose-soft: rgba(139, 58, 58, 0.1);
+
+      --blue: #1B263B;
+      --green: #4A6741;
+      --amber: #92702A;
+      --lavender: #5B5A8C;
+
+      --phase-tint: rgba(114, 47, 55, 0.12);
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --nav-h: 64px;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 20%, rgba(114, 47, 55, 0.05) 0%, transparent 42%),
+        radial-gradient(circle at 90% 80%, rgba(27, 38, 59, 0.05) 0%, transparent 42%),
+        var(--bg-gradient);
+      color: var(--text);
+      font-family: 'Inconsolata', monospace;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      padding-bottom: calc(var(--nav-h) + 34px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(100px);
+      will-change: transform;
+      animation: drift 24s ease-in-out infinite;
+    }
+
+    .glow-orb.a {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--phase-tint) 0%, transparent 70%);
+      top: -200px;
+      right: -150px;
+      transition: background 1s ease;
+    }
+
+    .glow-orb.b {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(27, 38, 59, 0.08) 0%, transparent 70%);
+      bottom: -100px;
+      left: -150px;
+      animation-delay: -12s;
+    }
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(28px, -36px, 0) scale(1.06);
+      }
+    }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.988);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes panelEnterForward {
+      from {
+        opacity: 0;
+        transform: translate3d(18px, 6px, 0);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes panelEnterBack {
+      from {
+        opacity: 0;
+        transform: translate3d(-18px, 6px, 0);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes letterSwap {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes gentleFloat {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      50% {
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(200%);
+      }
+    }
+
+    @keyframes rowIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px 40px;
+      animation: slideUpFade 0.75s var(--ease-out-expo) forwards;
+    }
+
+    nav.topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 0 28px;
+      border-bottom: 1px solid rgba(114, 47, 55, 0.1);
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .logo-tag {
+      font-family: 'Inconsolata', monospace;
+      font-size: 0.68rem;
+      color: var(--dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-date {
+      font-size: 0.66rem;
+      color: var(--dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .notif-btn {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      color: var(--text2);
+      font-size: 0.68rem;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Inconsolata', monospace;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 100px;
+      transition: transform 0.25s var(--ease-spring), background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .notif-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(114, 47, 55, 0.12);
+    }
+
+    .notif-btn:active {
+      transform: scale(0.95);
+    }
+
+    .notif-btn.active {
+      border-color: rgba(74, 103, 65, 0.45);
+      color: var(--green);
+      background: rgba(74, 103, 65, 0.1);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .notif-btn.synced .sync-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(74, 103, 65, 0.5);
+    }
+
+    .notif-btn.syncing .sync-dot {
+      background: var(--amber);
+      box-shadow: 0 0 8px rgba(146, 112, 42, 0.6);
+      animation: pulseRing 1.2s ease-out infinite;
+    }
+
+    .notif-btn.sync-error .sync-dot {
+      background: var(--rose);
+      box-shadow: 0 0 8px rgba(139, 58, 58, 0.5);
+    }
+
+    /* ---------- SYNC / PUBLISH MODAL ---------- */
+    .sync-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(27, 38, 59, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .sync-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sync-modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
+      background: rgba(247, 243, 235, 0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 64px rgba(27, 38, 59, 0.2);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.34s var(--ease-out-expo);
+    }
+
+    .sync-modal-backdrop.open .sync-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .sync-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sync-close-btn {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--glass-border);
+      color: var(--dim);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .sync-close-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .sync-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 100px;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(114, 47, 55, 0.08);
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .sync-divider {
+      height: 1px;
+      background: rgba(114, 47, 55, 0.12);
+      margin: 20px 0;
+    }
+
+    .sync-help {
+      font-size: 0.74rem;
+      color: var(--dim);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .sync-actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* ---------- STATUS STRIP (always visible) ---------- */
+    .status-strip {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 22px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .status-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .phase-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(114, 47, 55, 0.09);
+      border: 1px solid rgba(114, 47, 55, 0.24);
+      position: relative;
+      color: var(--accent);
+      transition: color 0.5s ease, border-color 0.5s ease, background 0.5s ease, transform 0.4s var(--ease-spring);
+    }
+
+    .status-strip:hover .phase-badge {
+      transform: scale(1.05);
+    }
+
+    .phase-badge svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .phase-badge::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      opacity: 0.35;
+      animation: pulseRing 3.2s ease-out infinite;
+    }
+
+    .status-strip-copy .ss-phase {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .status-strip-copy .ss-sub {
+      font-size: 0.76rem;
+      color: var(--text2);
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .status-strip-right {
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .ss-days {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .ss-days-label {
+      font-size: 0.64rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    /* ---------- TAB PANELS ---------- */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeUp 0.45s var(--ease-out-expo) both;
+    }
+
+    .tab-panel.active.enter-forward {
+      animation: panelEnterForward 0.42s var(--ease-out-expo) both;
+    }
+
+    .tab-panel.active.enter-back {
+      animation: panelEnterBack 0.42s var(--ease-out-expo) both;
+    }
+
+    .tab-panel.active .stagger-in {
+      animation: fadeUp 0.5s var(--ease-out-expo) both;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .sec-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    .sec-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(114, 47, 55, 0.3), transparent);
+    }
+
+    .sec-tag {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 20px;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media(max-width: 700px) {
+      .cycle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cycle-card {
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-panel.active .cycle-card {
+      animation: slideUpFade 0.55s var(--ease-out-expo) backwards;
+    }
+
+    .tab-panel.active .cycle-card:nth-child(1) {
+      animation-delay: 0.04s;
+    }
+
+    .tab-panel.active .cycle-card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .tab-panel.active .cycle-card:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+
+    .cycle-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 0 16px 44px rgba(27, 38, 59, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      border-color: rgba(114, 47, 55, 0.22);
+    }
+
+    .cycle-card.featured {
+      background: linear-gradient(145deg, rgba(114, 47, 55, 0.08), rgba(255, 255, 255, 0.62));
+      border-color: rgba(114, 47, 55, 0.3);
+    }
+
+    .cycle-card.rest-mode {
+      background: linear-gradient(145deg, rgba(139, 58, 58, 0.11), rgba(255, 255, 255, 0.62));
+      border-color: rgba(139, 58, 58, 0.3);
+    }
+
+    .cc-tag {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      color: var(--dim);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .cc-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--accent);
+      line-height: 1.15;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .cc-value.is-date {
+      font-size: 1.5rem;
+    }
+
+    .cc-value.is-state {
+      font-size: 1.38rem;
+    }
+
+    .cc-sub {
+      font-size: 0.76rem;
+      color: var(--text2);
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+
+    .cc-pulse {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .cc-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      animation: pulseRing 3s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        opacity: 0.65;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(2.5);
+      }
+    }
+
+    .timeline-bar {
+      padding: 28px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tl-wrap {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+      height: 44px;
+      margin: 14px 14px 20px;
+    }
+
+    .tl-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(114, 47, 55, 0.14);
+      border-radius: 3px;
+      transform: translateY(-50%);
+    }
+
+    .tl-window {
+      position: absolute;
+      top: 50%;
+      height: 14px;
+      background: rgba(114, 47, 55, 0.14);
+      border: 1px solid rgba(114, 47, 55, 0.32);
+      transform: translateY(-50%);
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+      transition: left 0.7s var(--ease-out-expo), width 0.7s var(--ease-out-expo), background 0.4s ease;
+    }
+
+    .tl-window.active-bleed {
+      background: rgba(139, 58, 58, 0.18);
+      border-color: rgba(139, 58, 58, 0.45);
+    }
+
+    .tl-pred {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 16px rgba(114, 47, 55, 0.45);
+      z-index: 2;
+      transition: left 0.7s var(--ease-out-expo);
+    }
+
+    .tl-today {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 0 12px rgba(27, 38, 59, 0.4);
+      z-index: 3;
+      transition: left 0.7s var(--ease-out-expo);
+    }
+
+    .tl-label {
+      position: absolute;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      left: 50%;
+    }
+
+    .tl-label.up {
+      top: -21px;
+      transform: translateX(-50%);
+    }
+
+    .tl-label.down {
+      bottom: -21px;
+      transform: translateX(-50%);
+    }
+
+    .tl-label.pred {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tl-label.today {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .tl-legend {
+      display: flex;
+      gap: 16px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .tl-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.64rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+    }
+
+    .tl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tl-window-swatch {
+      width: 16px;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(114, 47, 55, 0.14);
+      border: 1px solid rgba(114, 47, 55, 0.35);
+      flex-shrink: 0;
+    }
+
+    .tl-window-swatch.active-bleed {
+      background: rgba(139, 58, 58, 0.2);
+      border-color: rgba(139, 58, 58, 0.5);
+    }
+
+    .status-banner {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 16px 16px 0;
+      padding: 20px 26px;
+      margin-bottom: 24px;
+      font-size: 0.84rem;
+      color: var(--text2);
+      line-height: 1.8;
+      letter-spacing: 0.01em;
+      transition: all 0.4s ease;
+    }
+
+    .status-banner.in-window {
+      border-color: rgba(139, 58, 58, 0.22);
+      border-left-color: var(--rose);
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .status-banner.soon {
+      border-color: rgba(114, 47, 55, 0.22);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .status-banner strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .status-banner.in-window strong {
+      color: var(--rose);
+    }
+
+    .today-tip-box {
+      padding: 24px 26px;
+      margin-bottom: 8px;
+    }
+
+    .today-tip-box .card-title {
+      margin-bottom: 10px;
+    }
+
+    /* ---------- LOG TAB ---------- */
+    .history-section {
+      margin-bottom: 24px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-row {
+      display: grid;
+      grid-template-columns: 20px 124px minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 16px rgba(27, 38, 59, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      border-radius: 14px;
+      transition: transform 0.28s var(--ease-out-expo), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: rowIn 0.42s var(--ease-out-expo) backwards;
+    }
+
+    .history-row:hover {
+      background: rgba(255, 255, 255, 0.82);
+      transform: translateX(4px);
+      border-color: rgba(114, 47, 55, 0.22);
+      box-shadow: 0 8px 24px rgba(27, 38, 59, 0.07);
+    }
+
+    .history-row.is-future {
+      background: rgba(114, 47, 55, 0.05);
+      border-style: dashed;
+      border-color: rgba(114, 47, 55, 0.28);
+    }
+
+    .ht-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ht-dot.arrival {
+      background: var(--rose);
+      opacity: 0.92;
+      box-shadow: 0 0 8px rgba(139, 58, 58, 0.4);
+    }
+
+    .ht-dot.future {
+      background: transparent;
+      border: 1.5px dashed rgba(114, 47, 55, 0.55);
+    }
+
+    .ht-type {
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.64rem;
+      font-weight: 600;
+    }
+
+    .ht-type.arrival {
+      color: var(--rose);
+    }
+
+    .ht-type.future {
+      color: var(--accent);
+    }
+
+    .ht-date {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.78rem;
+      min-width: 0;
+    }
+
+    .ht-note {
+      color: var(--dim);
+      text-align: right;
+      font-size: 0.7rem;
+      min-width: 0;
+    }
+
+    .ht-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .history-action-btn {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(114, 47, 55, 0.14);
+      color: var(--dim);
+      font-family: 'Inconsolata', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.22s ease;
+    }
+
+    .history-action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(114, 47, 55, 0.08);
+    }
+
+    .history-action-btn.danger:hover,
+    .history-action-btn.danger.confirming {
+      border-color: var(--rose);
+      color: #fff;
+      background: var(--rose);
+    }
+
+    .history-action-btn:active {
+      transform: scale(0.94);
+    }
+
+    .history-empty {
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text2);
+      font-size: 0.82rem;
+    }
+
+    @media(max-width: 720px) {
+      .history-row {
+        grid-template-columns: 16px 1fr auto;
+        grid-template-areas:
+          "dot type actions"
+          "date date date"
+          "note note note";
+        gap: 6px 10px;
+        padding: 14px 16px;
+      }
+
+      .history-row .ht-dot-cell {
+        grid-area: dot;
+      }
+
+      .history-row .ht-type {
+        grid-area: type;
+      }
+
+      .history-row .ht-actions {
+        grid-area: actions;
+      }
+
+      .history-row .ht-date {
+        grid-area: date;
+        font-size: 0.82rem;
+      }
+
+      .history-row .ht-note {
+        grid-area: note;
+        text-align: left;
+      }
+    }
+
+    .add-period-wrap {
+      margin-bottom: 8px;
+    }
+
+    .add-period-btn {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px dashed rgba(114, 47, 55, 0.34);
+      color: var(--text2);
+      font-family: 'Inconsolata', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 15px 24px;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-out-expo);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 100px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .add-period-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+      border-style: solid;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(114, 47, 55, 0.1);
+    }
+
+    .add-period-btn:active {
+      transform: scale(0.985);
+    }
+
+    .add-period-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: grid-template-rows 0.38s var(--ease-out-expo), opacity 0.32s ease, transform 0.38s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .add-period-drawer.show {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      margin-top: 14px;
+    }
+
+    .add-period-drawer-inner {
+      overflow: hidden;
+      padding: 4px;
+      margin: -4px;
+    }
+
+    .add-period-form {
+      display: flex;
+      flex-direction: column;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 26px;
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .form-error {
+      display: none;
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 58, 58, 0.35);
+      background: rgba(139, 58, 58, 0.1);
+      color: var(--rose);
+      font-size: 0.74rem;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media(max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .form-label {
+      font-size: 0.64rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .add-period-form input[type="date"],
+    .add-period-form input[type="time"],
+    .input-row input,
+    .pref-field input,
+    .sync-modal input {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      font-family: 'Inconsolata', monospace;
+      font-size: 0.84rem;
+      min-height: 44px;
+      padding: 10px 14px;
+      letter-spacing: 0.03em;
+      outline: none;
+      border-radius: 10px;
+      transition: all 0.25s ease;
+      width: 100%;
+      box-shadow: inset 0 2px 4px rgba(27, 38, 59, 0.03);
+    }
+
+    .add-period-form input[type="date"]:focus,
+    .add-period-form input[type="time"]:focus,
+    .input-row input:focus,
+    .pref-field input:focus,
+    .sync-modal input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 0 3px rgba(114, 47, 55, 0.12);
+    }
+
+    .btn-confirm,
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      border: none;
+      font-family: 'Inconsolata', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, filter 0.25s ease;
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(114, 47, 55, 0.25);
+    }
+
+    .btn-confirm:hover,
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(114, 47, 55, 0.34);
+      filter: brightness(1.04);
+    }
+
+    .btn-confirm:active,
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-cancel,
+    .btn-ghost,
+    .btn-pill {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      font-family: 'Inconsolata', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text2);
+      padding: 11px 18px;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      border-radius: 10px;
+    }
+
+    .btn-cancel:hover,
+    .btn-ghost:hover,
+    .btn-pill:hover {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-cancel:active,
+    .btn-ghost:active,
+    .btn-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* ---------- PHASES TAB ---------- */
+    .phase-now-card {
+      padding: 28px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .phase-now-glyph {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(114, 47, 55, 0.08);
+      border: 1px solid rgba(114, 47, 55, 0.16);
+      flex-shrink: 0;
+      color: var(--accent);
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    .phase-now-glyph svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .title-icon {
+      display: inline-flex;
+      vertical-align: -5px;
+      margin-right: 4px;
+      color: inherit;
+    }
+
+    .title-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .notif-icon {
+      display: inline-flex;
+    }
+
+    .notif-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .phase-now-copy {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .phase-now-copy .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .phase-progress-track {
+      height: 7px;
+      border-radius: 5px;
+      background: rgba(114, 47, 55, 0.12);
+      overflow: hidden;
+      margin-top: 14px;
+      position: relative;
+    }
+
+    .phase-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--rose));
+      border-radius: 5px;
+      transition: width 0.85s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-progress-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: shimmerSweep 2.6s ease-in-out infinite;
+    }
+
+    .phase-cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media(max-width: 900px) {
+      .phase-cycle-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 480px) {
+      .phase-cycle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .phase-mini-card {
+      padding: 20px 18px;
+      text-align: left;
+      cursor: pointer;
+      opacity: 0.78;
+      background: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+    }
+
+    .phase-mini-card:hover {
+      opacity: 0.98;
+      transform: translateY(-4px);
+    }
+
+    .phase-mini-card.current {
+      opacity: 1;
+      border-color: rgba(114, 47, 55, 0.38);
+      background: rgba(114, 47, 55, 0.1);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 12px 32px rgba(114, 47, 55, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .pm-glyph {
+      margin-bottom: 8px;
+      display: block;
+      color: var(--accent);
+    }
+
+    .pm-glyph svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .pm-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .pm-range {
+      font-size: 0.66rem;
+      color: var(--dim);
+    }
+
+    .phase-detail-card {
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .phase-detail-card .card-title {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .phase-detail-sub {
+      font-size: 0.76rem;
+      color: var(--dim);
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .tip-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .tip-list li {
+      padding: 15px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.44);
+      backdrop-filter: blur(8px);
+      color: var(--text2);
+      font-size: 0.78rem;
+      line-height: 1.75;
+      border-radius: 12px;
+      transition: all 0.28s var(--ease-out-expo);
+    }
+
+    .tip-list li:hover {
+      border-color: rgba(114, 47, 55, 0.22);
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateX(4px);
+    }
+
+    .tip-list li strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .allergy-note {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(139, 58, 58, 0.3);
+      background: rgba(139, 58, 58, 0.08);
+      color: var(--rose);
+      font-size: 0.76rem;
+      line-height: 1.7;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    /* ---------- CARE / PREFERENCES TAB ---------- */
+    .companion-shell {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .companion-panel,
+    .comfort-card,
+    .assistant-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .companion-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(114, 47, 55, 0.06), transparent 60%);
+      pointer-events: none;
+    }
+
+    .assistant-card {
+      cursor: pointer;
+    }
+
+    .assistant-card:hover {
+      border-color: rgba(114, 47, 55, 0.25);
+    }
+
+    .pref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media(max-width: 600px) {
+      .pref-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pref-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .known-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .fact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border: 1px solid rgba(114, 47, 55, 0.2);
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      border-radius: 100px;
+      background: rgba(114, 47, 55, 0.06);
+      backdrop-filter: blur(4px);
+    }
+
+    .fact-pill.warn {
+      color: var(--rose);
+      border-color: rgba(139, 58, 58, 0.3);
+      background: rgba(139, 58, 58, 0.08);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card-copy {
+      font-size: 0.84rem;
+      color: var(--text2);
+      line-height: 1.8;
+    }
+
+    .quote-card {
+      border-top: 1px solid rgba(114, 47, 55, 0.15);
+      padding-top: 16px;
+      margin-top: 16px;
+      font-size: 0.94rem;
+      color: var(--accent);
+      line-height: 1.8;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .quote-card.swapping {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .mood-intro {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.8;
+      margin-bottom: 22px;
+      max-width: 520px;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media(max-width: 700px) {
+      .mood-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mood-tile {
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 16px;
+      padding: 22px 10px 18px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.3s var(--ease-spring), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+      box-shadow: 0 4px 16px rgba(27, 38, 59, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mood-tile:hover {
+      background: rgba(255, 255, 255, 0.68);
+      transform: translateY(-5px);
+      border-color: rgba(114, 47, 55, 0.25);
+      box-shadow: 0 12px 32px rgba(27, 38, 59, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .mood-tile:active {
+      transform: translateY(-2px) scale(0.95);
+    }
+
+    .mood-tile.active {
+      background: rgba(114, 47, 55, 0.14);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(114, 47, 55, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .mood-glyph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      color: var(--accent);
+      transition: transform 0.4s var(--ease-spring);
+    }
+
+    .mood-glyph svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .mood-tile:hover .mood-glyph,
+    .mood-tile.active .mood-glyph {
+      transform: scale(1.18) rotate(5deg);
+    }
+
+    .mood-name {
+      font-size: 0.62rem;
+      letter-spacing: 0.11em;
+      color: var(--dim);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .mood-tile.active .mood-name {
+      color: var(--accent);
+    }
+
+    .letter-section {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(10px);
+      margin-bottom: 0;
+      transition: grid-template-rows 0.42s var(--ease-out-expo), opacity 0.34s ease, transform 0.42s var(--ease-out-expo), margin-bottom 0.42s ease;
+      pointer-events: none;
+    }
+
+    .letter-section.show {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      margin-bottom: 12px;
+      pointer-events: auto;
+    }
+
+    .letter-section-inner {
+      overflow: hidden;
+      padding: 4px;
+      margin: -4px;
+    }
+
+    .letter-card {
+      padding: 44px 40px 38px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .letter-content-wrap.swapping {
+      animation: letterSwap 0.38s var(--ease-out-expo);
+    }
+
+    .l-ornament {
+      position: absolute;
+      top: 26px;
+      right: 30px;
+      color: var(--accent);
+      opacity: 0.35;
+      transition: transform 0.6s var(--ease-spring), opacity 0.4s ease;
+    }
+
+    .letter-card:hover .l-ornament {
+      transform: rotate(22deg) scale(1.15);
+      opacity: 0.55;
+    }
+
+    .l-ornament svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .l-sal {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-style: italic;
+      color: var(--accent);
+      margin-bottom: 22px;
+      line-height: 1.2;
+    }
+
+    .l-body {
+      font-size: 0.9rem;
+      color: var(--text2);
+      line-height: 2;
+      letter-spacing: 0.01em;
+      margin-bottom: 26px;
+      max-width: 600px;
+    }
+
+    .l-close {
+      font-size: 0.76rem;
+      color: var(--dim);
+      letter-spacing: 0.06em;
+    }
+
+    .letter-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 26px + env(safe-area-inset-bottom, 0px));
+      right: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 14px 20px;
+      font-size: 0.76rem;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      z-index: 10000;
+      animation: toastIn 0.38s var(--ease-out-expo);
+      max-width: 320px;
+      line-height: 1.6;
+      border-radius: 16px;
+      box-shadow: 0 16px 48px rgba(27, 38, 59, 0.16);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .toast.leaving {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.95);
+    }
+
+    .toast strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0) scale(0.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    /* ---------- IOS-STYLE GLASS TAB BAR ---------- */
+    .glass-nav {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 500;
+      display: flex;
+      gap: 2px;
+      padding: 5px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      box-shadow: 0 10px 32px rgba(27, 38, 59, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      width: calc(100% - 32px);
+      max-width: 420px;
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .glass-nav-indicator {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      border-radius: 16px;
+      background: rgba(114, 47, 55, 0.16);
+      backdrop-filter: blur(10px) saturate(180%);
+      -webkit-backdrop-filter: blur(10px) saturate(180%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 14px rgba(114, 47, 55, 0.14);
+      transition: transform 0.36s var(--ease-spring), width 0.32s var(--ease-out-expo);
+      will-change: transform, width;
+      z-index: 0;
+      pointer-events: none;
+      width: 40px;
+    }
+
+    .glass-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px 6px;
+      background: transparent;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      color: var(--dim);
+      font-family: 'Inconsolata', monospace;
+      transition: color 0.25s ease, transform 0.16s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass-nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    .glass-nav-btn .gnb-glyph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .glass-nav-btn .gnb-glyph svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .glass-nav-btn .gnb-label {
+      font-size: 0.56rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .glass-nav-btn.active {
+      color: var(--accent);
+    }
+
+    .glass-nav-btn.active .gnb-glyph {
+      transform: translateY(-1px) scale(1.08);
+    }
+
+    .glass-nav-btn:hover:not(.active) {
+      color: var(--text2);
+    }
+
+    @media (min-width: 900px) {
+      .glass-nav {
+        bottom: 22px;
+        padding: 6px;
+      }
+
+      .glass-nav-btn {
+        padding: 9px 8px 8px;
+      }
+
+      .glass-nav-btn .gnb-glyph svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .glass-nav-btn .gnb-label {
+        font-size: 0.6rem;
+      }
+    }
+
+    footer {
+      border-top: 1px solid rgba(114, 47, 55, 0.1);
+      padding-top: 28px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-sig {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .footer-note {
+      font-size: 0.62rem;
+      color: var(--dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @media(max-width: 600px) {
+      .shell {
+        padding: 0 18px 24px;
+      }
+
+      nav.topnav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 22px 0;
+      }
+
+      .letter-card {
+        padding: 34px 22px 30px;
+      }
+
+      .toast {
+        bottom: calc(var(--nav-h) + 22px + env(safe-area-inset-bottom, 0px));
+        right: 16px;
+        left: 16px;
+        max-width: none;
+      }
+
+      .status-strip {
+        padding: 20px;
+      }
+
+      .status-strip-right {
+        text-align: left;
+        margin-left: 0;
+        padding-left: 72px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow-orb a"></div>
+  <div class="glow-orb b"></div>
+  <div class="shell">
+    <nav class="topnav">
+      <div class="logo">for you. <span class="logo-tag">/ always</span></div>
+      <div class="nav-right">
+        <div class="nav-date" id="navDate"></div>
+        <button type="button" class="notif-btn" id="syncBtn" onclick="openSyncModal()">
+          <span class="sync-dot" id="syncDot"></span><span id="syncBtnLabel">sync</span>
+        </button>
+        <button type="button" class="notif-btn" id="notifBtn" onclick="requestNotifications()">
+          <span class="notif-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg></span><span id="notifLabel">notify me</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="status-strip glass-card">
+      <div class="status-strip-left">
+        <div class="phase-badge" id="stripPhaseBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12Z" />
+          </svg></div>
+        <div class="status-strip-copy">
+          <div class="ss-phase" id="stripPhaseName">—</div>
+          <div class="ss-sub" id="stripPhaseSub">—</div>
+        </div>
+      </div>
+      <div class="status-strip-right">
+        <div class="ss-days" id="stripDays">—</div>
+        <div class="ss-days-label" id="stripDaysLabel">—</div>
+      </div>
+    </div>
+
+    <!-- ===================== TODAY / PREDICTED TAB ===================== -->
+    <section class="tab-panel active" id="panel-today" role="tabpanel" aria-label="Predicted">
+      <div class="sec-header">
+        <div class="sec-label">your cycle</div>
+        <div class="sec-line"></div>
+        <div class="sec-tag" id="cycleLastUpdate"></div>
+      </div>
+
+      <div class="cycle-grid">
+        <div class="cycle-card glass-card">
+          <div class="cc-pulse"></div>
+          <div class="cc-tag">Average cycle</div>
+          <div class="cc-value" id="avgLen">—</div>
+          <div class="cc-sub" id="avgLenSub">days</div>
+        </div>
+        <div class="cycle-card glass-card">
+          <div class="cc-tag">Last started</div>
+          <div class="cc-value is-date" id="lastArrival">—</div>
+          <div class="cc-sub" id="lastArrivalSub">—</div>
+        </div>
+        <div class="cycle-card glass-card featured" id="cardNext">
+          <div class="cc-tag" id="nextTag">Next expected</div>
+          <div class="cc-value is-state" id="nextPredicted">—</div>
+          <div class="cc-sub" id="nextPredictedSub">—</div>
+        </div>
+      </div>
+
+      <div class="timeline-bar glass-card">
+        <div class="tl-wrap">
+          <div class="tl-track"></div>
+          <div class="tl-window" id="tlWindow"></div>
+          <div class="tl-pred" id="tlPred">
+            <div class="tl-label up pred" id="tlLabelPred"></div>
+          </div>
+          <div class="tl-today" id="tlToday">
+            <div class="tl-label down today">today</div>
+          </div>
+        </div>
+        <div class="tl-legend">
+          <div class="tl-item" id="tlLegendPredItem">
+            <div class="tl-dot" style="background:var(--accent)"></div><span id="tlLegendPredLabel">expected</span>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--blue)"></div>today
+          </div>
+          <div class="tl-item">
+            <div class="tl-window-swatch" id="tlLegendSwatch"></div><span id="tlLegendWindowLabel">±5d window</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-banner" id="statusBanner" aria-live="polite">—</div>
+
+      <div class="glass-card today-tip-box">
+        <div class="card-title">Right now</div>
+        <p class="card-copy" id="todayTipCopy">—</p>
+      </div>
+    </section>
+
+    <!-- ===================== LOG TAB ===================== -->
+    <section class="tab-panel" id="panel-log" role="tabpanel" aria-label="Log">
+      <div class="history-section">
+        <div class="sec-header">
+          <div class="sec-label">cycle history</div>
+          <div class="sec-line"></div>
+          <div class="sec-tag" id="historyCountTag"></div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+
+      <div class="add-period-wrap">
+        <button type="button" class="add-period-btn" id="addPeriodToggle" onclick="toggleAddForm()">
+          <span>＋</span> log arrival &amp; departure
+        </button>
+        <div class="add-period-drawer" id="addPeriodDrawer">
+          <div class="add-period-drawer-inner">
+            <div class="add-period-form glass-card" id="addPeriodForm">
+              <div class="form-error" id="formError" role="alert"></div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="newPeriodStartDate">Arrival date *</label>
+                  <input type="date" id="newPeriodStartDate">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newPeriodStartTime">Arrival time</label>
+                  <input type="time" id="newPeriodStartTime">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="newPeriodEndDate">Departure date</label>
+                  <input type="date" id="newPeriodEndDate">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newPeriodEndTime">Departure time</label>
+                  <input type="time" id="newPeriodEndTime">
+                </div>
+              </div>
+              <div style="display:flex; gap:12px; margin-top:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-confirm" id="saveEntryBtn" onclick="saveEntry()">save entry</button>
+                <button type="button" class="btn-cancel" onclick="cancelEntryEditor()">cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PHASES TAB ===================== -->
+    <section class="tab-panel" id="panel-phases" role="tabpanel" aria-label="Phase">
+      <div class="sec-header">
+        <div class="sec-label">phase of the month</div>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="glass-card phase-now-card">
+        <div class="phase-now-glyph" id="phaseNowGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12Z" />
+          </svg></div>
+        <div class="phase-now-copy">
+          <div class="card-title" id="phaseNowTitle">—</div>
+          <p class="card-copy" id="phaseNowSub">—</p>
+          <div class="phase-progress-track">
+            <div class="phase-progress-fill" id="phaseProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-cycle-grid" id="phaseCycleGrid"></div>
+
+      <div id="phaseDetailCards"></div>
+    </section>
+
+    <!-- ===================== PREFERENCES / CARE TAB ===================== -->
+    <section class="tab-panel" id="panel-care" role="tabpanel" aria-label="Care">
+      <div class="companion-shell">
+        <div class="companion-panel glass-card">
+          <div class="sec-header">
+            <div class="sec-label">what she needs, on record</div>
+            <div class="sec-line"></div>
+          </div>
+          <p class="card-copy">A few things worth never forgetting, so the tips on the Phases tab always stay true to
+            her.</p>
+          <div class="known-facts">
+            <div class="fact-pill">Heavy flow</div>
+            <div class="fact-pill">High pain days</div>
+            <div class="fact-pill warn">Hates the hot water bag</div>
+            <div class="fact-pill">Craves something sweet + soothing</div>
+            <div class="fact-pill warn">Medicine-allergic during her period — always check first</div>
+            <div class="fact-pill">Diet shifts a lot cycle to cycle</div>
+          </div>
+        </div>
+
+        <div class="companion-panel glass-card">
+          <div class="sec-header">
+            <div class="sec-label">her preferences</div>
+            <div class="sec-line"></div>
+          </div>
+          <p class="card-copy">Keep this updated — it feeds straight into the Right Now tips and the phase cards.</p>
+          <div class="pref-grid">
+            <div class="pref-field">
+              <label class="form-label" for="prefSweet">Favorite sweet treat</label>
+              <input type="text" id="prefSweet" placeholder="e.g. dark chocolate">
+            </div>
+            <div class="pref-field">
+              <label class="form-label" for="prefDrink">Soothing drink</label>
+              <input type="text" id="prefDrink" placeholder="e.g. warm milk with jaggery">
+            </div>
+            <div class="pref-field">
+              <label class="form-label" for="prefFood">Comfort food right now</label>
+              <input type="text" id="prefFood" placeholder="e.g. khichdi">
+            </div>
+            <div class="pref-field">
+              <label class="form-label" for="prefActivity">What helps her unwind</label>
+              <input type="text" id="prefActivity" placeholder="e.g. low lights, soft music, being held">
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; margin-top:20px;">
+            <button type="button" class="btn-confirm" onclick="savePreferences()">save preferences</button>
+          </div>
+        </div>
+
+        <div class="assistant-card glass-card" onclick="cycleQuote()" title="Tap for another comfort note">
+          <div class="card-title">A little comfort</div>
+          <p class="card-copy">These notes are here to make the rougher moments feel less heavy and a little more
+            manageable.</p>
+          <div class="quote-card" id="moodQuote">A soft day is still a real day.</div>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <div class="sec-label">how is she feeling?</div>
+        <div class="sec-line"></div>
+      </div>
+      <p class="mood-intro">Pick whatever's closest. There's something written for every version of her.</p>
+      <div class="mood-grid">
+        <button type="button" class="mood-tile" data-mood="happy" aria-pressed="false"><span class="mood-glyph"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <path
+                d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />
+            </svg></span><span class="mood-name">Happy</span></button>
+        <button type="button" class="mood-tile" data-mood="sad" aria-pressed="false"><span class="mood-glyph"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M7 15a4 4 0 0 1 .9-7.9A5.5 5.5 0 0 1 18.5 9 4 4 0 0 1 18 17H7Z" />
+              <path d="M9 19v1.5M13 19v2M17 19v1.5" />
+            </svg></span><span class="mood-name">Soft Sad</span></button>
+        <button type="button" class="mood-tile" data-mood="angry" aria-pressed="false"><span class="mood-glyph"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M12 2c2 3-1 4-1 6.5A3.5 3.5 0 0 0 15 12c1.8-1 2-3 2-3 1.5 2 2 4 2 6a7 7 0 1 1-14 0c0-3 1.5-5 3-7 .5 2 1.5 2.5 1.5 2.5C8 7 9 4 12 2Z" />
+            </svg></span><span class="mood-name">Angry</span></button>
+        <button type="button" class="mood-tile" data-mood="dramatic" aria-pressed="false"><span class="mood-glyph"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 3a9 9 0 1 0 9 9" />
+              <path d="M12 7a5 5 0 1 0 5 5" />
+              <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+            </svg></span><span class="mood-name">Dramatic</span></button>
+        <button type="button" class="mood-tile" data-mood="clingy" aria-pressed="false"><span class="mood-glyph"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="9" cy="12" r="5" />
+              <circle cx="15" cy="12" r="5" />
+            </svg></span><span class="mood-name">Clingy</span></button>
+        <button type="button" class="mood-tile" data-mood="hangry" aria-pressed="false"><span class="mood-glyph"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M6 2v7a2 2 0 0 0 2 2v11M6 2v6M8.5 2v6M11 2v6" />
+              <path d="M17.5 2c-2 0-3.2 2.2-3.2 5.5S15.5 12 17.5 12v10" />
+            </svg></span><span class="mood-name">Hangry</span></button>
+      </div>
+
+      <div class="letter-section" id="letterSection">
+        <div class="letter-section-inner">
+          <div class="letter-card glass-card">
+            <div class="l-ornament"><svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z" />
+              </svg></div>
+            <div class="letter-content-wrap" id="letterContentWrap">
+              <div class="l-sal" id="lSal"></div>
+              <div class="l-body" id="lBody"></div>
+              <div class="l-close" id="lClose"></div>
+            </div>
+            <div class="letter-actions">
+              <button type="button" class="btn-ghost" onclick="generateLetter(true)">different one</button>
+              <button type="button" class="btn-primary" id="copyBtn" onclick="copyLetter()">copy to clipboard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-sig">made with love, from far away.</div>
+      <div class="footer-note">for you · always · private</div>
+    </footer>
+  </div>
+
+  <div class="sync-modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle"
+    onclick="if(event.target===this) closeSyncModal()">
+    <div class="sync-modal">
+      <div class="sync-modal-head">
+        <div class="card-title" id="syncModalTitle">Sync &amp; Publish</div>
+        <button type="button" class="sync-close-btn" aria-label="Close sync panel" onclick="closeSyncModal()">×</button>
+      </div>
+      <div class="sync-status-pill" id="syncStatusPill">Local storage only</div>
+
+      <p class="sync-help">
+        Connect your GitHub repository once on <strong>your device</strong> so every update you make in the UI
+        automatically commits <code>foryou_data.json</code> — anyone opening your GitHub Pages link sees the updated data automatically.
+      </p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="ghRepo">GitHub repo (owner/repo)</label>
+          <input type="text" id="ghRepo" placeholder="e.g. username/my-site" autocomplete="off">
+        </div>
+        <div class="form-group" style="max-width: 140px;">
+          <label class="form-label" for="ghBranch">Branch</label>
+          <input type="text" id="ghBranch" placeholder="main" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="ghPath">Data file path in repo</label>
+          <input type="text" id="ghPath" placeholder="foryou_data.json" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="ghToken">GitHub token (stored only on your device)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_... (Contents: Read &amp; write)" autocomplete="off">
+        </div>
+      </div>
+      <div class="sync-actions-row">
+        <button type="button" class="btn-confirm" onclick="saveGitHubConfigAndPublish()">save &amp; publish now</button>
+        <button type="button" class="btn-ghost" onclick="syncFromRemote(true)">pull latest</button>
+        <button type="button" class="btn-cancel" id="ghDisconnectBtn" onclick="disconnectGitHub()" style="display:none;">disconnect</button>
+      </div>
+
+      <div class="sync-divider"></div>
+
+      <p class="sync-help" style="margin-bottom:10px;">
+        <strong>Quick share &amp; file tools</strong> — share a direct link with your latest edits, or import/export <code>sample_mood_data.csv</code> &amp; <code>foryou_data.json</code>.
+      </p>
+      <div class="sync-actions-row">
+        <button type="button" class="btn-primary" onclick="copyShareStateLink()">copy live share link</button>
+        <button type="button" class="btn-ghost" onclick="triggerCsvImport()">import csv</button>
+        <button type="button" class="btn-ghost" onclick="downloadDataJson()">download json</button>
+        <button type="button" class="btn-ghost" onclick="downloadDataCsv()">download csv</button>
+      </div>
+      <input type="file" id="csvFileInput" accept=".csv,text/csv" style="display:none" onchange="handleCsvFileSelect(event)">
+    </div>
+  </div>
+
+  <nav class="glass-nav" id="glassNav" role="tablist" aria-label="Sections">
+    <div class="glass-nav-indicator" id="navIndicator"></div>
+    <button type="button" class="glass-nav-btn active" role="tab" aria-selected="true" data-tab="today"
+      onclick="switchTab('today')">
+      <span class="gnb-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="10" r="7" />
+          <path d="M7 20h10" />
+          <path d="M9.5 20 12 17l2.5 3" />
+        </svg></span><span class="gnb-label">Predicted</span>
+    </button>
+    <button type="button" class="glass-nav-btn" role="tab" aria-selected="false" data-tab="log"
+      onclick="switchTab('log')">
+      <span class="gnb-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="16" rx="3" />
+          <path d="M3 10h18" />
+          <path d="M8 3v4" />
+          <path d="M16 3v4" />
+          <circle cx="8" cy="14.5" r="1" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none" />
+          <circle cx="16" cy="14.5" r="1" fill="currentColor" stroke="none" />
+        </svg></span><span class="gnb-label">Log</span>
+    </button>
+    <button type="button" class="glass-nav-btn" role="tab" aria-selected="false" data-tab="phases"
+      onclick="switchTab('phases')">
+      <span class="gnb-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" />
+        </svg></span><span class="gnb-label">Phase</span>
+    </button>
+    <button type="button" class="glass-nav-btn" role="tab" aria-selected="false" data-tab="care"
+      onclick="switchTab('care')">
+      <span class="gnb-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M12 20.5s-7.5-4.6-10-9.3C.5 7.8 2.4 4.5 5.8 4c2-.3 3.9.6 5.2 2.4C12.3 4.6 14.2 3.7 16.2 4c3.4.5 5.3 3.8 3.8 7.2-2.5 4.7-10 9.3-10 9.3Z" />
+        </svg></span><span class="gnb-label">Care</span>
+    </button>
+  </nav>
+
+  <script>
+    let sharedAudioCtx = null;
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume().catch(() => { });
+        }
+        const now = sharedAudioCtx.currentTime;
+        const osc1 = sharedAudioCtx.createOscillator();
+        const osc2 = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(523.25, now);
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(659.25, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.12, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 1.2);
+        osc2.stop(now + 1.2);
+      } catch (e) { }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateNumber(el, target, suffix = '') {
+      if (!el) return;
+      const num = Number(target);
+      if (!Number.isFinite(num) || prefersReducedMotion()) {
+        el.textContent = String(target) + suffix;
+        return;
+      }
+      const prev = parseInt(el.dataset.numVal, 10);
+      const start = Number.isFinite(prev) ? prev : Math.max(0, Math.round(num * 0.4));
+      el.dataset.numVal = String(num);
+      if (start === num) {
+        el.textContent = String(num) + suffix;
+        return;
+      }
+      const duration = 520;
+      const startTime = performance.now();
+      function frame(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = Math.round(start + (num - start) * eased);
+        el.textContent = String(current) + suffix;
+        if (t < 1) requestAnimationFrame(frame);
+        else el.textContent = String(num) + suffix;
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Seeded from her actual logged history (sample_mood_data.csv), cleaned of two
+    // obviously mis-keyed departure dates so averages compute correctly.
+    const DATASET_VERSION = '2026-12-15-csv-v2';
+    const DEFAULT_UPDATED_AT = '2026-12-15T00:00:00.000Z';
+
+    const DEFAULT_ARRIVALS = [
+      { startDate: '2025-09-01', startTime: '18:47', endDate: '2025-09-06', endTime: '18:47' },
+      { startDate: '2025-09-30', startTime: '18:06', endDate: '2025-10-05', endTime: '18:06' },
+      { startDate: '2025-10-28', startTime: '22:00', endDate: '2025-11-02', endTime: '22:00' },
+      { startDate: '2025-11-25', startTime: '21:00', endDate: '2025-11-30', endTime: '21:00' },
+      { startDate: '2025-12-22', startTime: '10:00', endDate: '2025-12-27', endTime: '10:00' },
+      { startDate: '2026-01-18', startTime: '08:00', endDate: '2026-01-23', endTime: '08:00' },
+      { startDate: '2026-02-20', startTime: '17:54', endDate: '2026-02-25', endTime: '17:54' },
+      { startDate: '2026-03-24', startTime: '12:36', endDate: '2026-03-29', endTime: '13:15' },
+      { startDate: '2026-04-20', startTime: '14:42', endDate: '2026-04-25', endTime: '14:42' },
+      { startDate: '2026-05-21', startTime: '15:04', endDate: '2026-05-26', endTime: '22:31' },
+      { startDate: '2026-06-18', startTime: '09:02', endDate: '2026-06-22', endTime: '09:02' },
+      { startDate: '2026-07-13', startTime: '22:10', endDate: '2026-07-18', endTime: '22:10' },
+      { startDate: '2026-08-14', startTime: '07:14', endDate: '2026-08-19', endTime: '07:14' },
+      { startDate: '2026-09-16', startTime: '09:12', endDate: '2026-09-20', endTime: '09:04' },
+      { startDate: '2026-10-21', startTime: '15:45', endDate: '2026-10-25', endTime: '14:51' },
+      { startDate: '2026-11-17', startTime: '09:56', endDate: '2026-11-21', endTime: '17:43' },
+    ];
+
+    const DEFAULT_PREFS = {
+      sweet: 'Dark chocolate',
+      drink: 'Warm milk with jaggery',
+      food: 'Khichdi',
+      activity: 'Low lights, soft music, being held'
+    };
+
+    function padTime(t) {
+      const clean = String(t || '').trim();
+      if (!clean) return '';
+      const m = clean.match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return clean;
+      return `${m[1].padStart(2, '0')}:${m[2]}`;
+    }
+
+    function parseMoodCsv(csvText) {
+      const lines = String(csvText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const arrivals = [];
+      let current = null;
+      for (const line of lines) {
+        const parts = line.split(',').map(p => p.trim());
+        if (parts.length < 3) continue;
+        const [dateStr, timeStr, eventRaw] = parts;
+        if (dateStr.toLowerCase() === 'date' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) continue;
+        const event = eventRaw.toLowerCase();
+        const time = padTime(timeStr);
+        if (event === 'arrival') {
+          if (current) arrivals.push(current);
+          current = { startDate: dateStr, startTime: time, endDate: '', endTime: '' };
+        } else if (event === 'departure' && current) {
+          let endDate = dateStr;
+          // Auto-repair mis-keyed departure months like 2025-09-05 after 2025-09-30
+          if (parseDate(endDate) < parseDate(current.startDate)) {
+            const d = parseDate(endDate);
+            d.setMonth(d.getMonth() + 1);
+            if (d >= parseDate(current.startDate)) endDate = fmtISO(d);
+          }
+          current.endDate = endDate;
+          current.endTime = time;
+          arrivals.push(current);
+          current = null;
+        }
+      }
+      if (current) arrivals.push(current);
+      return normalizeEntries(arrivals);
+    }
+
+    function exportArrivalsToCsv(arr) {
+      const sorted = [...arr]
+        .filter(e => e && e.startDate)
+        .sort((a, b) => parseDate(a.startDate) - parseDate(b.startDate));
+      const lines = ['date,time,event'];
+      for (const e of sorted) {
+        lines.push(`${e.startDate},${e.startTime || ''},Arrival`);
+        if (e.endDate) lines.push(`${e.endDate},${e.endTime || ''},Departure`);
+      }
+      return lines.join('\n') + '\n';
+    }
+
+    function normalizeEntries(arr) {
+      return (Array.isArray(arr) ? arr : [])
+        .filter(entry => entry && (entry.startDate || entry.date))
+        .map(entry => {
+          if (entry.startDate !== undefined) {
+            return {
+              startDate: entry.startDate,
+              startTime: padTime(entry.startTime),
+              endDate: entry.endDate || '',
+              endTime: padTime(entry.endTime)
+            };
+          }
+          return {
+            startDate: entry.date,
+            startTime: padTime(entry.time),
+            endDate: entry.endDate || '',
+            endTime: padTime(entry.endTime)
+          };
+        });
+    }
+
+    function loadRemovedEntries() {
+      try {
+        const s = localStorage.getItem('foryou_removed_entries');
+        if (s) { const arr = JSON.parse(s); if (Array.isArray(arr)) return arr; }
+      } catch (e) { }
+      return [];
+    }
+
+    function saveRemovedEntries(arr) {
+      try { localStorage.setItem('foryou_removed_entries', JSON.stringify(arr)); } catch (e) { }
+    }
+
+    function loadArrivals(removed) {
+      try {
+        const s = localStorage.getItem('foryou_arrivals');
+        const ver = localStorage.getItem('foryou_dataset_v');
+        if (s !== null) {
+          const a = JSON.parse(s);
+          if (Array.isArray(a)) {
+            const normalized = normalizeEntries(a);
+            if (ver !== DATASET_VERSION) {
+              // Fix stale 2026-09-16 endTime ('09:12' -> '09:04') without discarding user edits
+              let changed = false;
+              for (const item of normalized) {
+                if (item.startDate === '2026-09-16' && item.endDate === '2026-09-20' && item.endTime === '09:12') {
+                  item.endTime = '09:04';
+                  changed = true;
+                }
+              }
+              if (changed) saveArrivals(normalized);
+              localStorage.setItem('foryou_dataset_v', DATASET_VERSION);
+            }
+            return normalized;
+          }
+        }
+        localStorage.setItem('foryou_dataset_v', DATASET_VERSION);
+      } catch (e) { }
+      const rm = removed || [];
+      return normalizeEntries(JSON.parse(JSON.stringify(DEFAULT_ARRIVALS)))
+        .filter(e => !rm.some(r => r.startDate === e.startDate));
+    }
+
+    function saveArrivals(arr) {
+      try {
+        localStorage.setItem('foryou_arrivals', JSON.stringify(arr));
+        localStorage.setItem('foryou_dataset_v', DATASET_VERSION);
+      } catch (e) { }
+    }
+
+    function loadPrefs() {
+      try {
+        const s = localStorage.getItem('foryou_prefs');
+        if (s) return Object.assign({}, DEFAULT_PREFS, JSON.parse(s));
+      } catch (e) { }
+      return Object.assign({}, DEFAULT_PREFS);
+    }
+
+    function savePrefsToStorage(p) {
+      try { localStorage.setItem('foryou_prefs', JSON.stringify(p)); } catch (e) { }
+    }
+
+    function getLocalUpdatedAt() {
+      try { return localStorage.getItem('foryou_data_updated_at') || DEFAULT_UPDATED_AT; } catch (e) { return DEFAULT_UPDATED_AT; }
+    }
+
+    function setLocalUpdatedAt(iso) {
+      try { localStorage.setItem('foryou_data_updated_at', iso); } catch (e) { }
+    }
+
+    function touchLocalDataTimestamp() {
+      const iso = new Date().toISOString();
+      setLocalUpdatedAt(iso);
+      return iso;
+    }
+
+    let removedEntries = loadRemovedEntries();
+    let rawArrivals = loadArrivals(removedEntries);
+    let prefs = loadPrefs();
+
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function toMidnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+    function daysBetween(a, b) { return Math.round((toMidnight(b) - toMidnight(a)) / 86400000); }
+    function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
+    function fmtShort(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+    function fmtFull(d) { return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+    function fmtISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+
+    function setNavDate() {
+      const now = new Date();
+      document.getElementById('navDate').textContent = now.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }).toUpperCase();
+    }
+
+    // ==========================================
+    // CYCLE STATS
+    // ==========================================
+    function computeStats() {
+      const today = toMidnight(new Date());
+      const sortedArrivals = [...rawArrivals]
+        .filter(e => e && e.startDate)
+        .sort((a, b) => parseDate(a.startDate) - parseDate(b.startDate));
+
+      if (!sortedArrivals.length) {
+        return {
+          isEmpty: true,
+          weightedAvg: 28,
+          avgPeriodLen: 5,
+          lengths: [],
+          lastDate: today,
+          lastEntry: null,
+          today,
+          daysSince: 0,
+          predictedDate: addDays(today, 28),
+          daysUntil: 28,
+          windowStart: addDays(today, 23),
+          windowEnd: addDays(today, 33),
+          currentPeriodEnd: today,
+          isCurrentlyOnPeriod: false,
+          cycleDay: 1,
+          rawCycleDay: 1,
+          isOverdue: false,
+          daysLate: 0
+        };
+      }
+
+      const dates = sortedArrivals.map(a => parseDate(a.startDate));
+      const lengths = [];
+      for (let i = 1; i < dates.length; i++) {
+        const gap = daysBetween(dates[i - 1], dates[i]);
+        if (gap > 0) lengths.push(gap);
+      }
+
+      let weightedAvg = 28;
+      if (lengths.length >= 1) {
+        let wSum = 0, wTotal = 0;
+        lengths.forEach((l, i) => { const w = Math.pow(1.5, i); wSum += l * w; wTotal += w; });
+        weightedAvg = Math.max(14, Math.round(wSum / wTotal));
+      }
+
+      // average period (bleed) length from logged entries with both dates
+      const finishedPeriods = sortedArrivals.filter(e => e.startDate && e.endDate);
+      let avgPeriodLen = 5;
+      if (finishedPeriods.length) {
+        const durs = finishedPeriods.map(e => Math.max(1, daysBetween(parseDate(e.startDate), parseDate(e.endDate)) + 1));
+        avgPeriodLen = Math.round(durs.reduce((s, v) => s + v, 0) / durs.length);
+      }
+
+      const lastEntry = sortedArrivals[sortedArrivals.length - 1];
+      const lastDate = parseDate(lastEntry.startDate);
+      const daysSince = Math.max(0, daysBetween(lastDate, today));
+
+      const periodEnd = lastEntry.endDate ? parseDate(lastEntry.endDate) : addDays(lastDate, avgPeriodLen - 1);
+      const isCurrentlyOnPeriod = today >= lastDate && today <= periodEnd;
+
+      const expectedDate = toMidnight(addDays(lastDate, weightedAvg));
+      const daysLate = Math.max(0, daysBetween(expectedDate, today));
+      const isOverdue = !isCurrentlyOnPeriod && daysLate > 0;
+
+      let predictedDate = expectedDate;
+      while (daysBetween(expectedDate, today) > 8 && predictedDate <= today) {
+        predictedDate = toMidnight(addDays(predictedDate, weightedAvg));
+      }
+
+      const daysUntil = daysBetween(today, predictedDate);
+      const windowStart = addDays(predictedDate, -5);
+      const windowEnd = addDays(predictedDate, 5);
+
+      const cycleDay = ((daysSince % weightedAvg) + weightedAvg) % weightedAvg + 1;
+      const rawCycleDay = daysSince + 1;
+
+      return {
+        isEmpty: false,
+        weightedAvg, avgPeriodLen, lengths, lastDate, lastEntry, today, daysSince,
+        predictedDate, daysUntil, windowStart, windowEnd,
+        currentPeriodEnd: periodEnd, isCurrentlyOnPeriod, cycleDay, rawCycleDay,
+        isOverdue, daysLate
+      };
+    }
+
+    // ==========================================
+    // PHASE ENGINE
+    // ==========================================
+    const ICONS = {
+      droplet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12Z"/></svg>',
+      sprout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 9C12 5 9 3 5 3c0 4.5 3 7 7 7Z"/><path d="M12 13c0-3.5 2.5-6 6-6 0 4-2.5 7-6 7Z"/></svg>',
+      sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+      moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>'
+    };
+
+    const PHASE_META = {
+      menstrual: { key: 'menstrual', glyph: ICONS.droplet, name: 'Menstrual', color: 'var(--rose)', tint: 'rgba(139, 58, 58, 0.14)' },
+      follicular: { key: 'follicular', glyph: ICONS.sprout, name: 'Follicular', color: 'var(--green)', tint: 'rgba(74, 103, 65, 0.12)' },
+      ovulation: { key: 'ovulation', glyph: ICONS.sun, name: 'Ovulation', color: 'var(--amber)', tint: 'rgba(146, 112, 42, 0.13)' },
+      luteal: { key: 'luteal', glyph: ICONS.moon, name: 'Luteal', color: 'var(--lavender)', tint: 'rgba(91, 90, 140, 0.13)' }
+    };
+
+    function computePhaseRanges(s) {
+      const cycleLen = Math.max(14, s.weightedAvg);
+      const periodLen = Math.max(1, Math.min(s.avgPeriodLen, cycleLen - 6));
+      let ovulationDay = cycleLen - 14;
+      ovulationDay = Math.max(periodLen + 3, Math.min(ovulationDay, cycleLen - 3));
+
+      const ranges = {
+        menstrual: { start: 1, end: periodLen },
+        follicular: { start: periodLen + 1, end: Math.max(periodLen + 1, ovulationDay - 2) },
+        ovulation: { start: Math.max(periodLen + 2, ovulationDay - 1), end: Math.min(cycleLen - 1, ovulationDay + 1) },
+        luteal: { start: Math.min(cycleLen, ovulationDay + 2), end: cycleLen }
+      };
+      return { ranges, cycleLen, periodLen, ovulationDay };
+    }
+
+    function computeCurrentPhase(s) {
+      const { ranges, cycleLen, periodLen, ovulationDay } = computePhaseRanges(s);
+      if (s.isEmpty) {
+        return { phase: 'follicular', ranges, cycleLen, periodLen, ovulationDay, needsArrivalLog: false };
+      }
+      let phase;
+      if (s.isCurrentlyOnPeriod) {
+        phase = 'menstrual';
+      } else {
+        const d = s.cycleDay;
+        if (d <= ranges.menstrual.end) phase = 'menstrual';
+        else if (d <= ranges.follicular.end) phase = 'follicular';
+        else if (d <= ranges.ovulation.end) phase = 'ovulation';
+        else phase = 'luteal';
+      }
+      const needsArrivalLog = !s.isCurrentlyOnPeriod && (phase === 'menstrual' || s.isOverdue);
+      if (needsArrivalLog) phase = 'menstrual';
+      return { phase, ranges, cycleLen, periodLen, ovulationDay, needsArrivalLog };
+    }
+
+    function renderTimeline(s) {
+      const wrap = document.querySelector('.tl-wrap');
+      if (!wrap) return;
+      const windowEl = document.getElementById('tlWindow');
+      const predEl = document.getElementById('tlPred');
+      const todayEl = document.getElementById('tlToday');
+      const predLabel = document.getElementById('tlLabelPred');
+      const legendPredItem = document.getElementById('tlLegendPredItem');
+      const legendSwatch = document.getElementById('tlLegendSwatch');
+      const legendWinLabel = document.getElementById('tlLegendWindowLabel');
+
+      if (s.isEmpty) {
+        if (windowEl) windowEl.style.width = '0%';
+        if (predEl) predEl.style.display = 'none';
+        if (todayEl) todayEl.style.left = '50%';
+        if (legendPredItem) legendPredItem.style.display = 'none';
+        return;
+      }
+
+      const start = toMidnight(addDays(s.lastDate, -7));
+      const end = s.isCurrentlyOnPeriod ? toMidnight(addDays(s.currentPeriodEnd, 7)) : toMidnight(addDays(s.predictedDate, 14));
+      const range = Math.max(86400000, end - start);
+      const pct = (value) => { const raw = ((toMidnight(value) - start) / range) * 100; return Math.max(3, Math.min(97, raw)); };
+
+      if (windowEl) {
+        const targetStart = s.isCurrentlyOnPeriod ? s.lastDate : s.windowStart;
+        const targetEnd = s.isCurrentlyOnPeriod ? s.currentPeriodEnd : s.windowEnd;
+        const startPct = pct(targetStart);
+        const endPct = pct(targetEnd);
+        windowEl.style.left = `${startPct}%`;
+        windowEl.style.width = `${Math.max(4, endPct - startPct)}%`;
+        windowEl.classList.toggle('active-bleed', s.isCurrentlyOnPeriod);
+      }
+
+      if (predEl) {
+        predEl.style.left = `${pct(s.isCurrentlyOnPeriod ? s.currentPeriodEnd : s.predictedDate)}%`;
+        predEl.style.display = s.isCurrentlyOnPeriod ? 'none' : 'block';
+      }
+      if (predLabel) {
+        predLabel.textContent = fmtShort(s.isCurrentlyOnPeriod ? s.currentPeriodEnd : s.predictedDate);
+        predLabel.style.display = s.isCurrentlyOnPeriod ? 'none' : 'block';
+      }
+      if (todayEl) todayEl.style.left = `${pct(s.today)}%`;
+
+      if (legendPredItem) legendPredItem.style.display = s.isCurrentlyOnPeriod ? 'none' : 'flex';
+      if (legendSwatch) legendSwatch.classList.toggle('active-bleed', s.isCurrentlyOnPeriod);
+      if (legendWinLabel) legendWinLabel.textContent = s.isCurrentlyOnPeriod ? 'active period' : '±5d window';
+    }
+
+    // ==========================================
+    // HAPTICS
+    // ==========================================
+    function vibrate(ms) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { }
+    }
+
+    // ==========================================
+    // TAB SWITCHING + SLIDING GLASS INDICATOR
+    // ==========================================
+    const TAB_ORDER = ['today', 'log', 'phases', 'care'];
+    let activeTab = 'today';
+    const glassNav = document.getElementById('glassNav');
+    const navIndicator = document.getElementById('navIndicator');
+
+    function positionIndicator(tab, animate) {
+      const btn = document.querySelector(`.glass-nav-btn[data-tab="${tab}"]`);
+      if (!btn || !glassNav || !navIndicator) return;
+      const navRect = glassNav.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const x = btnRect.left - navRect.left;
+      if (animate === false) navIndicator.style.transition = 'none';
+      navIndicator.style.transform = `translate3d(${x}px, 0, 0)`;
+      navIndicator.style.width = btnRect.width + 'px';
+      if (animate === false) {
+        void navIndicator.offsetWidth;
+        navIndicator.style.transition = '';
+      }
+    }
+
+    function openLogForArrival() {
+      vibrate(10);
+      switchTab('log', { noScroll: true });
+      toggleAddForm(true);
+      setTimeout(() => {
+        const input = document.getElementById('newPeriodStartDate');
+        if (input) input.focus();
+      }, 150);
+    }
+
+    function switchTab(tab, opts) {
+      opts = opts || {};
+      const panel = document.getElementById('panel-' + tab);
+      if (!panel) return;
+      if (tab === activeTab && panel.classList.contains('active') && !opts.force) {
+        positionIndicator(tab, opts.animate !== false);
+        return;
+      }
+      const prevIdx = TAB_ORDER.indexOf(activeTab);
+      const nextIdx = TAB_ORDER.indexOf(tab);
+      const directionClass = opts.animate === false || prevIdx === nextIdx
+        ? ''
+        : (nextIdx > prevIdx ? 'enter-forward' : 'enter-back');
+
+      activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.remove('active', 'enter-forward', 'enter-back');
+      });
+      document.querySelectorAll('.glass-nav-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+
+      void panel.offsetWidth;
+      panel.classList.add('active');
+      if (directionClass) panel.classList.add(directionClass);
+      const btn = document.querySelector(`.glass-nav-btn[data-tab="${tab}"]`);
+      if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      }
+      positionIndicator(tab, opts.animate !== false);
+      if (!opts.silent) vibrate(8);
+      try { localStorage.setItem('foryou_last_tab', tab); } catch (e) { }
+      if (!opts.noScroll) window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+
+    // Tap-drag ("slide finger") support on the tab bar itself
+    (function setupNavDrag() {
+      if (!glassNav) return;
+      let tracking = false;
+      let hasDragged = false;
+      let dragStartX = 0;
+      let dragStartLeft = 0;
+      let lastLiveIdx = null;
+
+      function idxFromCenter(centerX) {
+        const navRect = glassNav.getBoundingClientRect();
+        const idx = Math.floor((centerX / navRect.width) * TAB_ORDER.length);
+        return Math.max(0, Math.min(TAB_ORDER.length - 1, idx));
+      }
+
+      glassNav.addEventListener('touchstart', (e) => {
+        if (!e.touches.length) return;
+        tracking = true;
+        hasDragged = false;
+        lastLiveIdx = TAB_ORDER.indexOf(activeTab);
+        dragStartX = e.touches[0].clientX;
+        const rect = navIndicator.getBoundingClientRect();
+        const navRect = glassNav.getBoundingClientRect();
+        dragStartLeft = rect.left - navRect.left;
+      }, { passive: true });
+
+      glassNav.addEventListener('touchmove', (e) => {
+        if (!tracking || !e.touches.length) return;
+        const deltaX = e.touches[0].clientX - dragStartX;
+        if (!hasDragged) {
+          if (Math.abs(deltaX) < 8) return;
+          hasDragged = true;
+          navIndicator.style.transition = 'none';
+        }
+        const navRect = glassNav.getBoundingClientRect();
+        const indicatorWidth = navIndicator.getBoundingClientRect().width;
+        let newLeft = dragStartLeft + deltaX;
+        newLeft = Math.max(5, Math.min(navRect.width - indicatorWidth - 5, newLeft));
+        navIndicator.style.transform = `translate3d(${newLeft}px, 0, 0)`;
+
+        const idx = idxFromCenter(newLeft + indicatorWidth / 2);
+        if (idx !== lastLiveIdx) {
+          lastLiveIdx = idx;
+          vibrate(6);
+          document.querySelectorAll('.glass-nav-btn').forEach((b, i) => {
+            b.classList.toggle('active', i === idx);
+          });
+        }
+      }, { passive: true });
+
+      function endDrag() {
+        if (!tracking) return;
+        tracking = false;
+        if (!hasDragged) return;
+        hasDragged = false;
+        navIndicator.style.transition = '';
+        const finalIdx = lastLiveIdx !== null ? lastLiveIdx : TAB_ORDER.indexOf(activeTab);
+        switchTab(TAB_ORDER[finalIdx], { silent: true });
+      }
+
+      glassNav.addEventListener('touchend', endDrag, { passive: true });
+      glassNav.addEventListener('touchcancel', endDrag, { passive: true });
+    })();
+
+    window.addEventListener('resize', () => positionIndicator(activeTab, false));
+
+    // ==========================================
+    // TIP CONTENT (built around her actual needs)
+    // ==========================================
+    function buildPhaseTips(phaseKey, s, p) {
+      const sweet = escapeHtml(prefs.sweet || DEFAULT_PREFS.sweet);
+      const drink = escapeHtml(prefs.drink || DEFAULT_PREFS.drink);
+      const food = escapeHtml(prefs.food || DEFAULT_PREFS.food);
+      const rawActivity = (prefs.activity || DEFAULT_PREFS.activity).trim().replace(/\.+$/, '');
+      const activity = escapeHtml(rawActivity ? rawActivity.charAt(0).toUpperCase() + rawActivity.slice(1) : DEFAULT_PREFS.activity);
+
+      const lib = {
+        menstrual: {
+          title: 'Menstrual — heavy flow, high pain',
+          sub: `Roughly day 1–${p.periodLen} of her cycle. This is the phase that needs the most care.`,
+          tips: [
+            `<strong>Skip the hot water bag.</strong> It unsettles her — offer a warm (not hot) blanket, soft socks, or a heating pad only if she asks for it herself.`,
+            `<strong>Flow runs heavy,</strong> so keep iron-friendly snacks close: dates, jaggery, spinach, or a warm bowl of ${food.toLowerCase()}.`,
+            `<strong>She wants something sweet and soothing.</strong> ${sweet} or ${drink.toLowerCase()} usually helps more than she'll admit.`,
+            `<strong>Pain can run high.</strong> A gentle massage, a warm (not hot) shower, dim lights, and quiet company tend to help more than pushing through.`,
+            `<strong>${activity}.</strong>`
+          ],
+          allergy: `She's allergic to medicines during this phase. Never offer or suggest any medication, painkiller, or supplement without checking with her doctor first — even something that seems harmless.`
+        },
+        follicular: {
+          title: 'Follicular — energy building back up',
+          sub: `Roughly day ${p.periodLen + 1}–${p.ranges.follicular.end} of her cycle.`,
+          tips: [
+            `Energy usually starts climbing here — a good window for a walk, an outing, or trying something new together.`,
+            `Lighter, fresher food tends to feel good now — fruits, sprouts, or protein-rich meals.`,
+            `Mood is often steadier and more social in this phase — a nice time to plan something she's been wanting to do.`,
+            `Good window to gently check in on preferences for the week — cravings often shift again from here.`
+          ],
+          allergy: null
+        },
+        ovulation: {
+          title: 'Ovulation — peak energy',
+          sub: `Roughly day ${p.ranges.ovulation.start}–${p.ranges.ovulation.end} of her cycle.`,
+          tips: [
+            `This is usually her highest-energy, most confident window.`,
+            `Hydration matters more here — water, coconut water, or fresh juices.`,
+            `A great time for active dates, dressing up, or just enjoying being out together.`
+          ],
+          allergy: null
+        },
+        luteal: {
+          title: 'Luteal — PMS window, moody & craving comfort',
+          sub: `Roughly day ${p.ranges.luteal.start}–${p.cycleLen} of her cycle, right before her period starts again.`,
+          tips: [
+            `Mood swings are common here — patience over logic goes a long way.`,
+            `Cravings often turn sweet — ${sweet.toLowerCase()}, a warm dessert, or ${drink.toLowerCase()} can help.`,
+            `Bloating and fatigue can show up — bananas, nuts, and dark chocolate (magnesium-rich) may ease it a little.`,
+            `She may want to be held more, or left alone entirely — ask gently rather than assuming which one it is today.`,
+            `Diet preferences shift the most in this phase — check what she's currently craving before planning meals.`
+          ],
+          allergy: `Same allergy note applies as her period approaches — hold off on any medicine suggestion until it's checked with her doctor.`
+        }
+      };
+      return lib[phaseKey];
+    }
+
+    function renderPhaseNow(s, currentPhaseInfo) {
+      const meta = PHASE_META[currentPhaseInfo.phase];
+      const glyphEl = document.getElementById('phaseNowGlyph');
+      glyphEl.innerHTML = meta.glyph;
+      glyphEl.style.color = meta.color;
+      document.getElementById('phaseNowTitle').textContent = meta.name + ' phase';
+      const p = currentPhaseInfo;
+
+      if (s.isEmpty) {
+        document.getElementById('phaseNowSub').innerHTML = `No arrivals logged yet — add at least one to track her phase. <button type="button" class="btn-pill" style="margin-left:4px;" onclick="openLogForArrival()">＋ log arrival</button>`;
+        requestAnimationFrame(() => {
+          document.getElementById('phaseProgressFill').style.width = '0%';
+        });
+        return;
+      }
+
+      if (currentPhaseInfo.needsArrivalLog) {
+        document.getElementById('phaseNowSub').innerHTML = `Her cycle math says she's due right about now, but nothing's logged yet. <button type="button" class="btn-pill" style="margin-left:4px;" onclick="openLogForArrival()">＋ log arrival</button>`;
+      } else {
+        const dayLabel = s.isCurrentlyOnPeriod
+          ? `Day ${Math.min(s.daysSince + 1, p.periodLen + 3)} of her period`
+          : `Cycle day ${s.cycleDay} of about ${p.cycleLen}`;
+        document.getElementById('phaseNowSub').textContent = `${dayLabel}. ${buildPhaseTips(currentPhaseInfo.phase, s, p).sub}`;
+      }
+
+      const pct = s.isOverdue
+        ? 100
+        : Math.min(100, Math.max(4, Math.round((s.cycleDay / p.cycleLen) * 100)));
+      requestAnimationFrame(() => {
+        document.getElementById('phaseProgressFill').style.width = pct + '%';
+      });
+    }
+
+    function scrollToPhaseDetail(key) {
+      const target = document.getElementById('phase-detail-' + key);
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      }
+    }
+
+    function renderPhaseGrid(s, currentPhaseInfo) {
+      const p = currentPhaseInfo;
+      const order = ['menstrual', 'follicular', 'ovulation', 'luteal'];
+      const grid = document.getElementById('phaseCycleGrid');
+      grid.innerHTML = order.map(key => {
+        const meta = PHASE_META[key];
+        const r = p.ranges[key];
+        const isCurrent = !s.isEmpty && key === p.phase;
+        return `<button type="button" class="phase-mini-card glass-card ${isCurrent ? 'current' : ''}" onclick="scrollToPhaseDetail('${key}')">
+          <span class="pm-glyph" style="color:${meta.color}">${meta.glyph}</span>
+          <div class="pm-title">${meta.name}</div>
+          <div class="pm-range">Day ${r.start}–${r.end}</div>
+        </button>`;
+      }).join('');
+
+      const detailWrap = document.getElementById('phaseDetailCards');
+      detailWrap.innerHTML = order.map(key => {
+        const meta = PHASE_META[key];
+        const info = buildPhaseTips(key, s, p);
+        const isCurrent = !s.isEmpty && key === p.phase;
+        return `<div id="phase-detail-${key}" class="glass-card phase-detail-card" style="${isCurrent ? 'border-color: rgba(114,47,55,0.34);' : ''}">
+          <div class="card-title"><span class="title-icon" style="color:${meta.color}">${meta.glyph}</span>${info.title}${isCurrent ? ' <span style="font-size:0.62rem; color: var(--accent); letter-spacing:0.08em; text-transform:uppercase; vertical-align:middle;">· now</span>' : ''}</div>
+          <div class="phase-detail-sub">${info.sub}</div>
+          <ul class="tip-list">${info.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+          ${info.allergy ? `<div class="allergy-note"><span class="title-icon" style="margin-right:2px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg></span><span>${info.allergy}</span></div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    function renderStatusStrip(s, currentPhaseInfo) {
+      const meta = PHASE_META[currentPhaseInfo.phase];
+      document.documentElement.style.setProperty('--phase-tint', meta.tint);
+      document.getElementById('stripPhaseBadge').innerHTML = meta.glyph;
+      document.getElementById('stripPhaseBadge').style.color = meta.color;
+
+      if (s.isEmpty) {
+        document.getElementById('stripPhaseName').textContent = 'Ready to start';
+        document.getElementById('stripPhaseSub').textContent = 'Log an arrival to begin cycle tracking';
+        document.getElementById('stripDays').textContent = '—';
+        document.getElementById('stripDaysLabel').textContent = 'no entries';
+        return;
+      }
+
+      document.getElementById('stripPhaseName').textContent = meta.name + ' phase';
+      document.getElementById('stripPhaseSub').textContent = s.isCurrentlyOnPeriod
+        ? 'On her period right now'
+        : currentPhaseInfo.needsArrivalLog
+          ? 'Due now — log when it starts'
+          : `Cycle day ${s.cycleDay} of ~${currentPhaseInfo.cycleLen}`;
+
+      const stripDaysEl = document.getElementById('stripDays');
+      if (s.isCurrentlyOnPeriod) {
+        delete stripDaysEl.dataset.numVal;
+        stripDaysEl.textContent = fmtShort(s.currentPeriodEnd);
+        document.getElementById('stripDaysLabel').textContent = 'eases around';
+      } else if (currentPhaseInfo.needsArrivalLog) {
+        delete stripDaysEl.dataset.numVal;
+        stripDaysEl.textContent = '?';
+        document.getElementById('stripDaysLabel').textContent = 'awaiting log';
+      } else {
+        animateNumber(stripDaysEl, s.daysUntil);
+        document.getElementById('stripDaysLabel').textContent = s.daysUntil === 1 ? 'day until next' : 'days until next';
+      }
+    }
+
+    function renderTodayTip(s, currentPhaseInfo) {
+      const info = buildPhaseTips(currentPhaseInfo.phase, s, currentPhaseInfo);
+      let html = info.tips[0];
+      if (info.allergy) html += ` <strong style="color: var(--rose);"><span class="title-icon" style="vertical-align:-3px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg></span>${info.allergy}</strong>`;
+      document.getElementById('todayTipCopy').innerHTML = html;
+    }
+
+    let midnightTimerId = null;
+    let lastRenderedDay = fmtISO(new Date());
+
+    function scheduleMidnightRefresh() {
+      if (midnightTimerId) clearTimeout(midnightTimerId);
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+      const ms = Math.max(60000, nextMidnight - now);
+      midnightTimerId = setTimeout(() => {
+        setNavDate();
+        renderAll();
+      }, ms);
+    }
+
+    function renderAll() {
+      const s = computeStats();
+      const currentPhaseInfo = computeCurrentPhase(s);
+      lastRenderedDay = fmtISO(s.today);
+
+      const avgLenEl = document.getElementById('avgLen');
+      const lastArrivalEl = document.getElementById('lastArrival');
+      const nextTag = document.getElementById('nextTag');
+      const nextPredicted = document.getElementById('nextPredicted');
+      const nextPredictedSub = document.getElementById('nextPredictedSub');
+      const cardNext = document.getElementById('cardNext');
+      const banner = document.getElementById('statusBanner');
+
+      if (s.isEmpty) {
+        delete avgLenEl.dataset.numVal;
+        avgLenEl.textContent = '—';
+        document.getElementById('avgLenSub').textContent = 'no cycles logged yet';
+        lastArrivalEl.textContent = '—';
+        document.getElementById('lastArrivalSub').textContent = 'log a date to begin';
+        cardNext.className = 'cycle-card glass-card featured';
+        nextTag.textContent = 'Next Expected';
+        nextPredicted.textContent = '—';
+        nextPredictedSub.innerHTML = `<button type="button" class="btn-pill" style="margin-top:8px; width:100%;" onclick="openLogForArrival()">＋ log arrival</button>`;
+        banner.className = 'status-banner';
+        banner.innerHTML = `No arrivals logged yet. Add her latest cycle date in the <strong>Log</strong> tab to unlock predictions.`;
+      } else {
+        animateNumber(avgLenEl, s.weightedAvg);
+        document.getElementById('avgLenSub').textContent = `days · ${s.lengths.length} cycle${s.lengths.length === 1 ? '' : 's'} tracked`;
+        lastArrivalEl.textContent = fmtShort(s.lastDate);
+        document.getElementById('lastArrivalSub').textContent = s.daysSince === 0 ? 'today' : `${s.daysSince} day${s.daysSince !== 1 ? 's' : ''} ago`;
+
+        if (s.isCurrentlyOnPeriod) {
+          cardNext.className = 'cycle-card glass-card rest-mode';
+          nextTag.textContent = 'Right Now';
+          nextPredicted.className = 'cc-value is-state';
+          nextPredicted.textContent = 'Rest & Recover';
+          nextPredictedSub.textContent = 'No need to think about the next cycle yet. Just be gentle with her today. It should ease up around ' + fmtShort(s.currentPeriodEnd) + '.';
+        } else if (currentPhaseInfo.needsArrivalLog) {
+          cardNext.className = 'cycle-card glass-card rest-mode';
+          nextTag.textContent = 'Log Needed';
+          nextPredicted.className = 'cc-value is-state';
+          nextPredicted.textContent = 'Has it started?';
+          nextPredictedSub.innerHTML = `Based on her cycle, she's likely due right around now — log the arrival date as soon as it starts. <button type="button" class="btn-pill" style="margin-top:10px; width:100%;" onclick="openLogForArrival()">＋ log arrival</button>`;
+        } else {
+          cardNext.className = 'cycle-card glass-card featured';
+          nextTag.textContent = 'Next Expected';
+          nextPredicted.className = 'cc-value is-date';
+          nextPredicted.textContent = fmtShort(s.predictedDate);
+          nextPredictedSub.textContent = `Window: ${fmtShort(s.windowStart)} – ${fmtShort(s.windowEnd)}`;
+        }
+
+        const daysToWindow = daysBetween(s.today, s.windowStart);
+        if (s.isCurrentlyOnPeriod) {
+          banner.className = 'status-banner in-window';
+          banner.innerHTML = `She's <strong>currently on her period</strong>. Rest well, my love. It should ease up around <strong>${fmtFull(s.currentPeriodEnd)}</strong>.`;
+        } else if (currentPhaseInfo.needsArrivalLog) {
+          banner.className = 'status-banner in-window';
+          const lateNote = s.daysLate > 5
+            ? ` Her cycle is running about <strong>${s.daysLate} days</strong> late against the average — this happens, be patient with her.`
+            : '';
+          banner.innerHTML = `Her cycle suggests she's <strong>due right about now</strong> — no arrival logged yet.${lateNote} Log it the moment it starts so everything else stays accurate. <button type="button" class="btn-pill" style="margin-left:6px;" onclick="openLogForArrival()">log arrival</button>`;
+        } else if (s.today >= toMidnight(s.windowStart) && s.today <= toMidnight(s.windowEnd)) {
+          banner.className = 'status-banner in-window';
+          banner.innerHTML = `She's <strong>inside her window</strong> right now.`;
+        } else if (daysToWindow > 0 && daysToWindow <= 5) {
+          banner.className = 'status-banner soon';
+          banner.innerHTML = `Window opens in <strong>${daysToWindow} day${daysToWindow === 1 ? '' : 's'}</strong> (expected in ${s.daysUntil} days). Good time to stock up on ${escapeHtml((prefs.sweet || DEFAULT_PREFS.sweet).toLowerCase())}.`;
+        } else {
+          banner.className = 'status-banner';
+          banner.innerHTML = `Next expected around <strong>${fmtFull(s.predictedDate)}</strong>`;
+        }
+      }
+
+      document.getElementById('cycleLastUpdate').textContent = 'updated ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }).toLowerCase();
+
+      renderTimeline(s);
+      renderHistory(s);
+      renderStatusStrip(s, currentPhaseInfo);
+      renderPhaseNow(s, currentPhaseInfo);
+      renderPhaseGrid(s, currentPhaseInfo);
+      renderTodayTip(s, currentPhaseInfo);
+      checkNotifications(s);
+      scheduleMidnightRefresh();
+    }
+
+    let pendingRemoveKey = null;
+    let pendingRemoveTimer = null;
+
+    function getEntryKey(entry) {
+      return `${entry.startDate}__${entry.startTime || ''}`;
+    }
+
+    function renderHistory(s) {
+      const listEl = document.getElementById('historyList');
+      const countTag = document.getElementById('historyCountTag');
+      const sorted = rawArrivals
+        .map((entry, idx) => ({ ...entry, _idx: idx }))
+        .filter(entry => entry && entry.startDate)
+        .sort((a, b) => parseDate(b.startDate) - parseDate(a.startDate) || (b.startTime || '').localeCompare(a.startTime || ''));
+
+      if (countTag) countTag.textContent = `${sorted.length} logged`;
+
+      if (!sorted.length) {
+        listEl.innerHTML = `<div class="history-empty glass-card">
+          <p style="margin-bottom:14px;">No cycle entries saved yet.</p>
+          <button type="button" class="btn-pill" onclick="restoreDefaultArrivals()">restore sample history</button>
+        </div>`;
+        return;
+      }
+
+      const rows = [];
+      if (!s.isCurrentlyOnPeriod) {
+        rows.push({
+          dotCls: 'future',
+          typeCls: 'future',
+          label: 'Expected next',
+          date: fmtFull(s.predictedDate),
+          note: `${fmtShort(s.windowStart)} – ${fmtShort(s.windowEnd)}`,
+          isFuture: true
+        });
+      }
+
+      sorted.forEach((entry) => {
+        const d = parseDate(entry.startDate);
+        let dateStr = fmtFull(d);
+        if (entry.startTime) dateStr += ` at ${entry.startTime}`;
+
+        let note = '';
+        if (entry.endDate) {
+          const endD = parseDate(entry.endDate);
+          note = `Ended: ${fmtShort(endD)}`;
+          if (entry.endTime) note += ` at ${entry.endTime}`;
+        } else {
+          note = 'Departure not set';
+        }
+
+        rows.push({
+          dotCls: 'arrival',
+          typeCls: 'arrival',
+          label: 'Logged',
+          date: dateStr,
+          note,
+          key: getEntryKey(entry),
+          idx: entry._idx
+        });
+      });
+
+      listEl.innerHTML = rows.map((r, i) => {
+        const isConfirming = r.key && pendingRemoveKey === r.key;
+        const delay = Math.min(i * 35, 350);
+        return `<div class="history-row ${r.isFuture ? 'is-future' : ''}" style="animation-delay:${delay}ms">
+          <div class="ht-dot-cell"><span class="ht-dot ${r.dotCls}"></span></div>
+          <div class="ht-type ${r.typeCls}">${r.label}</div>
+          <div class="ht-date">${escapeHtml(r.date)}</div>
+          <div class="ht-note">${escapeHtml(r.note)}</div>
+          <div class="ht-actions">${r.idx !== undefined ? `<button type="button" class="history-action-btn" onclick="openEditEntry(${r.idx})">edit</button><button type="button" class="history-action-btn danger ${isConfirming ? 'confirming' : ''}" data-remove-idx="${r.idx}" onclick="removeEntry(${r.idx}, this)">${isConfirming ? 'confirm?' : 'remove'}</button>` : ''}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function restoreDefaultArrivals() {
+      vibrate(10);
+      removedEntries = [];
+      saveRemovedEntries(removedEntries);
+      rawArrivals = normalizeEntries(JSON.parse(JSON.stringify(DEFAULT_ARRIVALS)));
+      saveArrivals(rawArrivals);
+      touchLocalDataTimestamp();
+      renderAll();
+      publishToGitHub({ silentIfUnconfigured: true });
+      showToast('<strong>Restored.</strong> Sample cycle history loaded.');
+    }
+
+    let editingEntryIndex = null;
+
+    function showFormError(msg) {
+      const errEl = document.getElementById('formError');
+      if (!errEl) return;
+      if (!msg) {
+        errEl.textContent = '';
+        errEl.classList.remove('show');
+        return;
+      }
+      errEl.textContent = msg;
+      errEl.classList.add('show');
+    }
+
+    function toggleAddForm(forceOpen = false) {
+      vibrate(8);
+      const drawer = document.getElementById('addPeriodDrawer');
+      const btn = document.getElementById('addPeriodToggle');
+      const saveBtn = document.getElementById('saveEntryBtn');
+      const showing = drawer.classList.contains('show');
+      const shouldShow = forceOpen || !showing;
+
+      showFormError('');
+      drawer.classList.toggle('show', shouldShow);
+      btn.style.display = shouldShow ? 'none' : '';
+
+      if (shouldShow && editingEntryIndex === null) {
+        document.getElementById('newPeriodStartDate').value = fmtISO(new Date());
+        document.getElementById('newPeriodStartTime').value = '';
+        document.getElementById('newPeriodEndDate').value = '';
+        document.getElementById('newPeriodEndTime').value = '';
+        if (saveBtn) saveBtn.textContent = 'save entry';
+      } else if (!shouldShow) {
+        editingEntryIndex = null;
+        if (saveBtn) saveBtn.textContent = 'save entry';
+      }
+    }
+
+    function cancelEntryEditor() {
+      editingEntryIndex = null;
+      toggleAddForm(false);
+    }
+
+    function openEditEntry(index) {
+      const entry = rawArrivals[index];
+      if (!entry) return;
+      editingEntryIndex = index;
+      document.getElementById('newPeriodStartDate').value = entry.startDate;
+      document.getElementById('newPeriodStartTime').value = entry.startTime || '';
+      document.getElementById('newPeriodEndDate').value = entry.endDate || '';
+      document.getElementById('newPeriodEndTime').value = entry.endTime || '';
+      const saveBtn = document.getElementById('saveEntryBtn');
+      if (saveBtn) saveBtn.textContent = 'update entry';
+      toggleAddForm(true);
+      document.getElementById('addPeriodDrawer').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    function resetPendingRemoveButton() {
+      document.querySelectorAll('.history-action-btn.confirming').forEach(b => {
+        b.classList.remove('confirming');
+        b.textContent = 'remove';
+      });
+    }
+
+    function removeEntry(index, btnEl) {
+      const entry = rawArrivals[index];
+      if (!entry) return;
+      const key = getEntryKey(entry);
+      if (pendingRemoveKey !== key) {
+        resetPendingRemoveButton();
+        pendingRemoveKey = key;
+        if (pendingRemoveTimer) clearTimeout(pendingRemoveTimer);
+        pendingRemoveTimer = setTimeout(() => {
+          pendingRemoveKey = null;
+          resetPendingRemoveButton();
+        }, 3200);
+        vibrate(6);
+        if (btnEl) {
+          btnEl.classList.add('confirming');
+          btnEl.textContent = 'confirm?';
+        }
+        return;
+      }
+
+      if (pendingRemoveTimer) clearTimeout(pendingRemoveTimer);
+      pendingRemoveKey = null;
+      vibrate(12);
+      rawArrivals.splice(index, 1);
+      saveArrivals(rawArrivals);
+      touchLocalDataTimestamp();
+      if (!removedEntries.some(r => r.startDate === entry.startDate)) {
+        removedEntries.push({ startDate: entry.startDate });
+        saveRemovedEntries(removedEntries);
+      }
+      if (editingEntryIndex === index) cancelEntryEditor();
+      else if (editingEntryIndex !== null && editingEntryIndex > index) editingEntryIndex--;
+      renderAll();
+      publishToGitHub({ silentIfUnconfigured: true });
+      showToast('<strong>Removed.</strong> Entry deleted.');
+    }
+
+    function saveEntry() {
+      const startDate = document.getElementById('newPeriodStartDate').value;
+      const startTime = document.getElementById('newPeriodStartTime').value;
+      const endDate = document.getElementById('newPeriodEndDate').value;
+      const endTime = document.getElementById('newPeriodEndTime').value;
+
+      if (!startDate) {
+        showFormError('Please pick an arrival date.');
+        document.getElementById('newPeriodStartDate').focus();
+        return;
+      }
+      if (endDate && parseDate(endDate) < parseDate(startDate)) {
+        showFormError('Departure date is before the arrival date — please check it.');
+        document.getElementById('newPeriodEndDate').focus();
+        return;
+      }
+
+      const duplicate = rawArrivals.some((a, idx) =>
+        idx !== editingEntryIndex &&
+        a.startDate === startDate &&
+        (a.startTime || '') === (startTime || '')
+      );
+      if (duplicate) {
+        showFormError('An entry with this arrival date and time already exists.');
+        return;
+      }
+
+      const newEntry = { startDate, startTime, endDate, endTime };
+      vibrate(12);
+
+      // Clear from removedEntries so re-added dates are never suppressed
+      removedEntries = removedEntries.filter(r => r.startDate !== startDate);
+      saveRemovedEntries(removedEntries);
+
+      if (editingEntryIndex !== null && rawArrivals[editingEntryIndex]) {
+        rawArrivals[editingEntryIndex] = newEntry;
+        showToast('<strong>Updated.</strong> Entry saved.');
+      } else {
+        rawArrivals.push(newEntry);
+        showToast('<strong>Saved.</strong> Cycle updated.');
+      }
+
+      saveArrivals(rawArrivals);
+      touchLocalDataTimestamp();
+      editingEntryIndex = null;
+      toggleAddForm(false);
+      renderAll();
+      publishToGitHub({ silentIfUnconfigured: true });
+    }
+
+    let toastTimer = null;
+    let toastRemoveTimer = null;
+    function showToast(msg) {
+      playChime();
+      if (toastTimer) clearTimeout(toastTimer);
+      if (toastRemoveTimer) clearTimeout(toastRemoveTimer);
+      let el = document.getElementById('toast');
+      if (el) el.remove();
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.innerHTML = msg;
+      document.body.appendChild(el);
+      toastTimer = setTimeout(() => {
+        el.classList.add('leaving');
+        toastRemoveTimer = setTimeout(() => { if (el.parentNode) el.remove(); }, 300);
+      }, 3600);
+    }
+
+    function syncNotificationBtn() {
+      const btn = document.getElementById('notifBtn');
+      const label = document.getElementById('notifLabel');
+      if (!btn || !label) return;
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        btn.classList.add('active');
+        label.textContent = 'notifications on';
+      } else {
+        btn.classList.remove('active');
+        label.textContent = 'notify me';
+      }
+    }
+
+    function requestNotifications() {
+      vibrate(8);
+      if (!("Notification" in window)) { showToast("Notifications are not supported by this browser."); return; }
+      if (Notification.permission === "granted") {
+        syncNotificationBtn();
+        showToast("<strong>Already active.</strong> Gentle reminders are turned on.");
+        return;
+      }
+      Notification.requestPermission().then(permission => {
+        syncNotificationBtn();
+        if (permission === "granted") {
+          vibrate(12);
+          playChime();
+          new Notification("For You 💕", {
+            body: "Notifications are set! I'll gently remind you when her window is near.",
+            icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>"
+          });
+          showToast("<strong>Notifications enabled.</strong> I'll remind you gently.");
+        } else {
+          showToast("Notifications blocked. You can enable them in browser settings.");
+        }
+      });
+    }
+
+    function checkNotifications(s) {
+      if (s.isEmpty || typeof Notification === 'undefined' || Notification.permission !== "granted") return;
+      const todayStr = fmtISO(s.today);
+      const predStr = fmtISO(s.predictedDate);
+      const windowStartStr = fmtISO(s.windowStart);
+      const currentPeriodEndStr = fmtISO(s.currentPeriodEnd);
+      let lastNotified = null;
+      try { lastNotified = localStorage.getItem('foryou_last_notified'); } catch (e) { }
+
+      let message = null;
+      if (s.isCurrentlyOnPeriod && todayStr === fmtISO(addDays(s.lastDate, 2))) {
+        message = "Hope she's feeling a bit better today. Rest well, my love. 💕";
+      } else if (!s.isCurrentlyOnPeriod && todayStr === predStr) {
+        message = "Her period is predicted to start today. Be extra gentle with her. 🌸";
+      } else if (!s.isCurrentlyOnPeriod && todayStr === windowStartStr) {
+        message = "Her window is opening soon. Keep her comfort items close. ☕";
+      } else if (s.isCurrentlyOnPeriod && todayStr === currentPeriodEndStr) {
+        message = "Her period should be easing up today. Proud of her for taking care of herself. 🤍";
+      }
+
+      if (message && lastNotified !== todayStr) {
+        playChime();
+        new Notification("For You 💕", {
+          body: message,
+          icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>"
+        });
+        try { localStorage.setItem('foryou_last_notified', todayStr); } catch (e) { }
+      }
+    }
+
+    const comfortQuotes = [
+      'A soft day is still a real day, and it deserves gentleness.',
+      'She does not need to be perfect to deserve comfort.',
+      'Even a heavy moment can pass without being forced.',
+      'The body remembers care more than pressure.'
+    ];
+    let currentQuoteIdx = 0;
+
+    function updateQuote(animate) {
+      const quoteBox = document.getElementById('moodQuote');
+      if (!quoteBox) return;
+      let nextIdx = Math.floor(Math.random() * comfortQuotes.length);
+      if (comfortQuotes.length > 1 && nextIdx === currentQuoteIdx) {
+        nextIdx = (currentQuoteIdx + 1) % comfortQuotes.length;
+      }
+      currentQuoteIdx = nextIdx;
+      if (animate && !prefersReducedMotion()) {
+        quoteBox.classList.add('swapping');
+        setTimeout(() => {
+          quoteBox.textContent = comfortQuotes[currentQuoteIdx];
+          quoteBox.classList.remove('swapping');
+        }, 200);
+      } else {
+        quoteBox.textContent = comfortQuotes[currentQuoteIdx];
+      }
+    }
+
+    function cycleQuote() {
+      vibrate(6);
+      updateQuote(true);
+    }
+
+    function fillPrefFields() {
+      document.getElementById('prefSweet').value = prefs.sweet || '';
+      document.getElementById('prefDrink').value = prefs.drink || '';
+      document.getElementById('prefFood').value = prefs.food || '';
+      document.getElementById('prefActivity').value = prefs.activity || '';
+    }
+
+    function savePreferences() {
+      vibrate(10);
+      prefs = {
+        sweet: document.getElementById('prefSweet').value.trim() || DEFAULT_PREFS.sweet,
+        drink: document.getElementById('prefDrink').value.trim() || DEFAULT_PREFS.drink,
+        food: document.getElementById('prefFood').value.trim() || DEFAULT_PREFS.food,
+        activity: document.getElementById('prefActivity').value.trim() || DEFAULT_PREFS.activity
+      };
+      fillPrefFields();
+      savePrefsToStorage(prefs);
+      touchLocalDataTimestamp();
+      renderAll();
+      publishToGitHub({ silentIfUnconfigured: true });
+      showToast('<strong>Preferences saved.</strong> Tips are now personalized to her.');
+    }
+
+    const petNames = ['Rasgulla,', 'My Ardhangini,', 'Meri Biwi,', 'My safe place,', 'My Cutieee Pieee,', 'My Super,', 'My Jaan,', 'My sunshine,', 'My everything,', 'Queen of my world,'];
+    const letterLibrary = {
+      happy: {
+        title: 'A little glow',
+        bodies: [
+          'I hope the day feels lighter than it looked at the start. Your softness is still shining, even if it is tucked behind a busy hour.',
+          'Hold onto this warm little spark today — your laugh makes everything around you feel easier to breathe in.',
+          'Days when you feel bright deserve to be savored slowly. I am cheering for every quiet joy coming your way.'
+        ]
+      },
+      sad: {
+        title: 'A gentle hand',
+        bodies: [
+          'You do not have to carry every feeling alone. Even the heaviest clouds move when the sky is given a little kindness.',
+          'Nothing is wrong with you for needing a softer pace today. Sit quietly, let the weight settle, and let yourself be cared for.',
+          'Even on grey hours when words feel far away, you are still deeply held and never too much.'
+        ]
+      },
+      angry: {
+        title: 'A quieter storm',
+        bodies: [
+          'Rough feelings can be loud without meaning you are broken. Let them pass, breathe, and come back to yourself slowly.',
+          'You are allowed to feel fired up without apologizing for having limits. Take a quiet minute before you give the world another answer.',
+          'Let the heat rise and cool at its own pace — you do not owe anyone instant calm.'
+        ]
+      },
+      dramatic: {
+        title: 'A little theatre',
+        bodies: [
+          'Some days feel like a big scene, but that does not make them permanent. You are still the same lovely person beneath the swirl.',
+          'Even when everything feels ten times bigger than usual, we can laugh about the plot twist once the tea kicks in.',
+          'Every dramatic chapter is still just one page — take a breath, drop your shoulders, and let the curtain rest.'
+        ]
+      },
+      clingy: {
+        title: 'A warm tether',
+        bodies: [
+          'It is okay to want closeness. The heart loves connection, and you are allowed to ask for it gently.',
+          'Wanting extra warmth and reassurance is not weakness — it is just love asking for a place to land.',
+          'If you could, curl up right where it feels safest. You never have to pretend you do not miss being held.'
+        ]
+      },
+      hangry: {
+        title: 'A tiny rescue',
+        bodies: [
+          'Even the most tangled mood can be softened with food, water, and a little mercy. You deserve comfort before you have to be strong.',
+          'First rule of today: feed the queen before solving any life problems. A warm bite changes the whole weather.',
+          'Do not trust a heavy mood on an empty stomach — go get something warm and sweet, and let the rest wait ten minutes.'
+        ]
+      }
+    };
+
+    let currentMood = null;
+    let lastPetIdx = -1;
+    let lastBodyIdx = -1;
+
+    function activateMoodTile(tile, opts) {
+      opts = opts || {};
+      vibrate(8);
+      document.querySelectorAll('.mood-tile').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-pressed', 'false');
+      });
+      tile.classList.add('active');
+      tile.setAttribute('aria-pressed', 'true');
+      currentMood = tile.dataset.mood;
+      lastBodyIdx = -1;
+      generateLetter(true);
+      const section = document.getElementById('letterSection');
+      section.classList.add('show');
+      if (!opts.noScroll) {
+        setTimeout(() => {
+          section.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+        }, 260);
+      }
+    }
+
+    document.querySelectorAll('.mood-tile').forEach(tile => {
+      tile.addEventListener('click', () => activateMoodTile(tile));
+    });
+
+    function generateLetter(animateSwap) {
+      if (!currentMood) return;
+      if (animateSwap) vibrate(6);
+      const entry = letterLibrary[currentMood] || letterLibrary.happy;
+
+      let petIdx = Math.floor(Math.random() * petNames.length);
+      if (petNames.length > 1 && petIdx === lastPetIdx) {
+        petIdx = (lastPetIdx + 1 + Math.floor(Math.random() * (petNames.length - 1))) % petNames.length;
+      }
+      lastPetIdx = petIdx;
+
+      let bodyIdx = Math.floor(Math.random() * entry.bodies.length);
+      if (entry.bodies.length > 1 && bodyIdx === lastBodyIdx) {
+        bodyIdx = (lastBodyIdx + 1) % entry.bodies.length;
+      }
+      lastBodyIdx = bodyIdx;
+
+      const salEl = document.getElementById('lSal');
+      const bodyEl = document.getElementById('lBody');
+      const closeEl = document.getElementById('lClose');
+      const wrap = document.getElementById('letterContentWrap');
+
+      salEl.textContent = petNames[petIdx];
+      bodyEl.innerHTML = `${entry.bodies[bodyIdx]}<br><br>And if today has felt too loud, let it be enough to simply rest for a while.`;
+      closeEl.textContent = `— with a little extra love, for ${entry.title.toLowerCase()}`;
+
+      if (animateSwap && wrap && !prefersReducedMotion()) {
+        wrap.classList.remove('swapping');
+        void wrap.offsetWidth;
+        wrap.classList.add('swapping');
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function markCopiedButton() {
+      const btn = document.getElementById('copyBtn');
+      if (!btn) return;
+      btn.textContent = 'copied ✓';
+      setTimeout(() => { btn.textContent = 'copy to clipboard'; }, 1800);
+    }
+
+    function copyLetter() {
+      vibrate(8);
+      const text = `${document.getElementById('lSal').textContent}\n\n${document.getElementById('lBody').textContent}\n\n${document.getElementById('lClose').textContent}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => {
+            markCopiedButton();
+            showToast('<strong>Letter copied.</strong> Keep it close.');
+          })
+          .catch(() => {
+            if (fallbackCopyText(text)) {
+              markCopiedButton();
+              showToast('<strong>Letter copied.</strong> Keep it close.');
+            } else {
+              showToast('<strong>Copy blocked.</strong> You can still select and copy the letter.');
+            }
+          });
+      } else if (fallbackCopyText(text)) {
+        markCopiedButton();
+        showToast('<strong>Letter copied.</strong> Keep it close.');
+      } else {
+        showToast('<strong>Copy blocked.</strong> You can still select and copy the letter.');
+      }
+    }
+
+    // ==========================================
+    // GITHUB PAGES LIVE SYNC & SHARE TOOLS
+    // ==========================================
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function fromBase64Utf8(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function autoDetectGitHubRepo() {
+      const host = window.location.hostname || '';
+      const pathParts = (window.location.pathname || '/').split('/').filter(Boolean);
+      const last = pathParts[pathParts.length - 1] || '';
+      const dirParts = last.includes('.') ? pathParts.slice(0, -1) : pathParts.slice();
+
+      let repo = '';
+      let fileDir = dirParts;
+      if (host.endsWith('.github.io')) {
+        const owner = host.slice(0, -'.github.io'.length);
+        if (dirParts.length >= 1) {
+          repo = `${owner}/${dirParts[0]}`;
+          fileDir = dirParts.slice(1);
+        } else {
+          repo = `${owner}/${owner}.github.io`;
+          fileDir = [];
+        }
+      }
+      const path = (fileDir.length ? fileDir.join('/') + '/' : '') + 'foryou_data.json';
+      return { repo, branch: 'main', path };
+    }
+
+    function loadSyncConfig() {
+      const detected = autoDetectGitHubRepo();
+      try {
+        const s = localStorage.getItem('foryou_gh_sync');
+        if (s) {
+          const parsed = JSON.parse(s);
+          return {
+            repo: parsed.repo || detected.repo,
+            branch: parsed.branch || detected.branch,
+            path: parsed.path || detected.path,
+            token: parsed.token || ''
+          };
+        }
+      } catch (e) { }
+      return { repo: detected.repo, branch: detected.branch, path: detected.path, token: '' };
+    }
+
+    function saveSyncConfig(cfg) {
+      try { localStorage.setItem('foryou_gh_sync', JSON.stringify(cfg)); } catch (e) { }
+    }
+
+    function setSyncIndicator(state, label) {
+      const btn = document.getElementById('syncBtn');
+      const btnLabel = document.getElementById('syncBtnLabel');
+      const pill = document.getElementById('syncStatusPill');
+      if (btn) {
+        btn.classList.remove('synced', 'syncing', 'sync-error');
+        if (state) btn.classList.add(state);
+      }
+      if (btnLabel && label) btnLabel.textContent = label;
+      if (pill) {
+        const cfg = loadSyncConfig();
+        if (state === 'syncing') pill.textContent = 'Syncing with GitHub…';
+        else if (state === 'sync-error') pill.textContent = 'Sync issue — saved locally';
+        else if (cfg.token && cfg.repo) pill.textContent = `Auto-publishing to ${cfg.repo}`;
+        else if (state === 'synced') pill.textContent = 'Synced from live site data';
+        else pill.textContent = 'Local storage only';
+      }
+    }
+
+    function buildPayload(updatedAt) {
+      return {
+        version: DATASET_VERSION,
+        updatedAt: updatedAt || getLocalUpdatedAt(),
+        prefs,
+        arrivals: rawArrivals
+      };
+    }
+
+    function applyRemotePayload(data, opts) {
+      opts = opts || {};
+      if (!data || !Array.isArray(data.arrivals)) return false;
+      const remoteAt = data.updatedAt || '';
+      const localAt = getLocalUpdatedAt();
+      const remoteTime = remoteAt ? Date.parse(remoteAt) : 0;
+      const localTime = localAt ? Date.parse(localAt) : 0;
+
+      if (!opts.force && remoteTime && localTime && remoteTime <= localTime) {
+        return false;
+      }
+
+      rawArrivals = normalizeEntries(data.arrivals);
+      saveArrivals(rawArrivals);
+      removedEntries = [];
+      saveRemovedEntries(removedEntries);
+
+      if (data.prefs && typeof data.prefs === 'object') {
+        prefs = Object.assign({}, DEFAULT_PREFS, data.prefs);
+        savePrefsToStorage(prefs);
+        fillPrefFields();
+      }
+      if (remoteAt) setLocalUpdatedAt(remoteAt);
+      renderAll();
+      return true;
+    }
+
+    async function fetchJsonNoStore(url) {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function syncFromRemote(manual = false) {
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const cfg = loadSyncConfig();
+
+      if (!isHttp && !(cfg.repo && cfg.token)) {
+        if (manual) showToast('<strong>Local file mode.</strong> Host on GitHub Pages or configure repo sync to pull updates.');
+        return;
+      }
+
+      if (manual) setSyncIndicator('syncing', 'syncing');
+      let applied = false;
+      let checked = false;
+
+      // 1. Check relative ./foryou_data.json on GitHub Pages (works for both public & private repos)
+      if (isHttp) {
+        try {
+          const data = await fetchJsonNoStore(`./foryou_data.json?t=${Date.now()}`);
+          checked = true;
+          applied = applyRemotePayload(data, { force: manual }) || applied;
+        } catch (e) { }
+      }
+
+      // 2. Also check GitHub Contents API when repo is known (bypasses ~30s GitHub Pages deploy delay)
+      if (cfg.repo && cfg.repo.includes('/')) {
+        try {
+          const headers = { Accept: 'application/vnd.github.raw+json' };
+          if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;
+          const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${encodeURIComponent(cfg.path).replace(/%2F/g, '/')}?ref=${encodeURIComponent(cfg.branch || 'main')}&t=${Date.now()}`;
+          const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            const data = JSON.parse(text);
+            checked = true;
+            applied = applyRemotePayload(data, { force: manual }) || applied;
+          }
+        } catch (e) { }
+      }
+
+      // 3. Fallback to ./sample_mood_data.csv if no JSON exists yet
+      if (!checked && isHttp) {
+        try {
+          const res = await fetch(`./sample_mood_data.csv?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const csvText = await res.text();
+            const parsed = parseMoodCsv(csvText);
+            if (parsed.length) {
+              checked = true;
+              applied = applyRemotePayload({ arrivals: parsed, updatedAt: DEFAULT_UPDATED_AT }, { force: manual }) || applied;
+            }
+          }
+        } catch (e) { }
+      }
+
+      if (cfg.token && cfg.repo) setSyncIndicator('synced', 'synced');
+      else if (checked) setSyncIndicator('synced', 'live');
+      else setSyncIndicator('', 'sync');
+
+      if (manual) {
+        if (applied) showToast('<strong>Synced.</strong> Loaded latest published data.');
+        else if (checked) showToast('<strong>Up to date.</strong> Already showing the latest data.');
+        else showToast('<strong>No remote file found.</strong> Publish once from your device first.');
+      } else if (applied) {
+        showToast('<strong>Updated.</strong> Loaded latest changes.');
+      }
+    }
+
+    async function publishToGitHub(opts) {
+      opts = opts || {};
+      const cfg = loadSyncConfig();
+      if (!cfg.token || !cfg.repo || !cfg.repo.includes('/')) {
+        if (!opts.silentIfUnconfigured) {
+          showToast('<strong>Setup needed.</strong> Enter your GitHub repo and token first.');
+        }
+        return false;
+      }
+
+      setSyncIndicator('syncing', 'saving');
+      const apiBase = `https://api.github.com/repos/${cfg.repo}/contents/${encodeURIComponent(cfg.path).replace(/%2F/g, '/')}`;
+      const headers = {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        let sha = null;
+        const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch || 'main')}&t=${Date.now()}`, {
+          headers,
+          cache: 'no-store'
+        });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
+        } else if (getRes.status !== 404) {
+          throw new Error(`GitHub lookup failed (${getRes.status})`);
+        }
+
+        const payload = buildPayload(getLocalUpdatedAt());
+        const body = {
+          message: `Update cycle data (${new Date().toISOString().slice(0, 10)})`,
+          content: toBase64Utf8(JSON.stringify(payload, null, 2) + '\n'),
+          branch: cfg.branch || 'main'
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiBase, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `Publish failed (${putRes.status})`);
+        }
+
+        setSyncIndicator('synced', 'synced');
+        if (!opts.silentIfUnconfigured) {
+          showToast('<strong>Published to GitHub.</strong> Visitors will see your updated data.');
+        }
+        return true;
+      } catch (err) {
+        setSyncIndicator('sync-error', 'retry');
+        showToast(`<strong>Sync failed:</strong> ${escapeHtml(err.message || 'Check repo & token')}`);
+        return false;
+      }
+    }
+
+    function openSyncModal() {
+      vibrate(8);
+      const cfg = loadSyncConfig();
+      document.getElementById('ghRepo').value = cfg.repo || '';
+      document.getElementById('ghBranch').value = cfg.branch || 'main';
+      document.getElementById('ghPath').value = cfg.path || 'foryou_data.json';
+      document.getElementById('ghToken').value = cfg.token || '';
+      document.getElementById('ghDisconnectBtn').style.display = cfg.token ? '' : 'none';
+      setSyncIndicator(cfg.token && cfg.repo ? 'synced' : '', cfg.token && cfg.repo ? 'synced' : 'sync');
+      document.getElementById('syncModal').classList.add('open');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncModal').classList.remove('open');
+    }
+
+    async function saveGitHubConfigAndPublish() {
+      vibrate(10);
+      const repo = document.getElementById('ghRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '');
+      const branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const path = document.getElementById('ghPath').value.trim().replace(/^\/+/, '') || 'foryou_data.json';
+      const token = document.getElementById('ghToken').value.trim();
+
+      if (!repo || !repo.includes('/')) {
+        showToast('<strong>Check repo.</strong> Use the format <code>owner/repo</code>.');
+        return;
+      }
+      if (!token) {
+        showToast('<strong>Token missing.</strong> Paste your GitHub token to publish updates.');
+        return;
+      }
+
+      saveSyncConfig({ repo, branch, path, token });
+      document.getElementById('ghDisconnectBtn').style.display = '';
+      touchLocalDataTimestamp();
+      const ok = await publishToGitHub({ silentIfUnconfigured: false });
+      if (ok) closeSyncModal();
+    }
+
+    function disconnectGitHub() {
+      vibrate(8);
+      const cfg = loadSyncConfig();
+      saveSyncConfig({ repo: cfg.repo, branch: cfg.branch, path: cfg.path, token: '' });
+      document.getElementById('ghToken').value = '';
+      document.getElementById('ghDisconnectBtn').style.display = 'none';
+      setSyncIndicator('', 'sync');
+      showToast('<strong>Disconnected.</strong> Token removed from this device.');
+    }
+
+    function copyShareStateLink() {
+      vibrate(8);
+      const payload = buildPayload(touchLocalDataTimestamp());
+      const encoded = toBase64Utf8(JSON.stringify(payload))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const base = window.location.href.split('#')[0];
+      const url = `${base}#sync=${encoded}`;
+
+      const finish = () => showToast('<strong>Live link copied.</strong> Opening it loads your latest data.');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(finish).catch(() => {
+          if (fallbackCopyText(url)) finish();
+          else showToast('<strong>Copy blocked.</strong> Try downloading JSON instead.');
+        });
+      } else if (fallbackCopyText(url)) {
+        finish();
+      } else {
+        showToast('<strong>Copy blocked.</strong> Try downloading JSON instead.');
+      }
+    }
+
+    function importShareHashIfPresent() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#sync=')) return false;
+      try {
+        let b64 = hash.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const data = JSON.parse(fromBase64Utf8(b64));
+        const applied = applyRemotePayload(data, { force: true });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        if (applied) {
+          setSyncIndicator('synced', 'synced');
+          showToast('<strong>Updated.</strong> Loaded shared cycle data.');
+        }
+        return applied;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function triggerCsvImport() {
+      const input = document.getElementById('csvFileInput');
+      if (input) input.click();
+    }
+
+    function handleCsvFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseMoodCsv(reader.result);
+        if (!parsed.length) {
+          showToast('<strong>Import failed.</strong> No Arrival/Departure rows found.');
+          return;
+        }
+        rawArrivals = parsed;
+        removedEntries = [];
+        saveRemovedEntries(removedEntries);
+        saveArrivals(rawArrivals);
+        touchLocalDataTimestamp();
+        renderAll();
+        publishToGitHub({ silentIfUnconfigured: true });
+        closeSyncModal();
+        showToast(`<strong>Imported ${parsed.length} cycles</strong> from CSV.`);
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadDataJson() {
+      vibrate(8);
+      const payload = buildPayload(getLocalUpdatedAt());
+      downloadTextFile('foryou_data.json', JSON.stringify(payload, null, 2) + '\n', 'application/json');
+      showToast('<strong>Downloaded</strong> <code>foryou_data.json</code>.');
+    }
+
+    function downloadDataCsv() {
+      vibrate(8);
+      downloadTextFile('sample_mood_data.csv', exportArrivalsToCsv(rawArrivals), 'text/csv');
+      showToast('<strong>Downloaded</strong> <code>sample_mood_data.csv</code>.');
+    }
+
+    function hydrateSharedState() {
+      importShareHashIfPresent();
+      const params = new URLSearchParams(window.location.search);
+      const mood = params.get('mood');
+      const tab = params.get('tab');
+      let savedTab = null;
+      try { savedTab = localStorage.getItem('foryou_last_tab'); } catch (e) { }
+
+      const targetTab = (tab && document.getElementById('panel-' + tab))
+        ? tab
+        : (savedTab && document.getElementById('panel-' + savedTab) ? savedTab : 'today');
+
+      switchTab(targetTab, { animate: false, silent: true, noScroll: true });
+
+      if (mood) {
+        const tile = document.querySelector(`.mood-tile[data-mood="${mood}"]`);
+        if (tile) activateMoodTile(tile, { noScroll: true });
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSyncModal();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        const todayIso = fmtISO(new Date());
+        if (todayIso !== lastRenderedDay) {
+          setNavDate();
+          renderAll();
+        }
+        syncFromRemote(false);
+      }
+    });
+
+    function initializePage() {
+      setNavDate();
+      syncNotificationBtn();
+      fillPrefFields();
+      updateQuote(false);
+      hydrateSharedState();
+      renderAll();
+      const cfg = loadSyncConfig();
+      if (cfg.token && cfg.repo) setSyncIndicator('synced', 'synced');
+      syncFromRemote(false);
+      requestAnimationFrame(() => positionIndicator(activeTab, false));
+    }
+
+    initializePage();
+  </script>
+</body>
+
+</html>
